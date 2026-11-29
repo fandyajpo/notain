@@ -16,8 +16,8 @@ const TIER_NAMES = { free: 'Free', pro: 'Pro', business: 'Business' } as const;
 
 /** Where each plan's button leads. Business has none: it cannot be bought yet. */
 const TIER_CTA: Record<PlanTier, { href: string; label: string } | null> = {
-  free: { href: '/register', label: 'Buat nota gratis' },
-  pro: { href: '/checkout?plan=pro', label: 'Berlangganan Pro' },
+  free: { href: '/register', label: 'Gas daftar' },
+  pro: { href: '/checkout?plan=pro', label: 'Ambil Pro' },
   business: null,
 };
 
@@ -35,8 +35,8 @@ export function PricingPreview() {
     <section id="harga-preview" className={MARKETING_SECTION}>
       <div className={MARKETING_BOX}>
         <SectionHead
-          title="Mulai gratis. Bayar kalau butuh lebih."
-          description={`Fitur dasar gratis selamanya, termasuk ${FREE_PLAN_LIMITS.invoicesPerMonth} nota baru per bulan. Tanpa kartu kredit.`}
+          title="Mulai gratis. Upgrade kalau perlu."
+          description={`Fitur dasar gratis selamanya: ${FREE_PLAN_LIMITS.invoicesPerMonth} nota per bulan.`}
           action={
             <a
               href="/pricing"

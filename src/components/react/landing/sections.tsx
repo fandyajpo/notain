@@ -17,9 +17,9 @@ import { EASE } from './reveal';
 
 /** A real sequence, so the numbers say the order rather than decorate it. */
 const STEPS = [
-  { title: 'Simpan pelanggan dan barang', body: 'Sekali saja, lalu tinggal dipilih.' },
-  { title: 'Susun dan hitung', body: 'Diskon dan pajak ikut dihitung.' },
-  { title: 'Simpan PDF, kirim, tandai', body: 'PDF, WhatsApp, lalu tandai lunas.' },
+  { title: 'Simpan sekali', body: 'Pelanggan & barang.' },
+  { title: 'Susun nota', body: 'Diskon & pajak auto.' },
+  { title: 'Kirim & lunas', body: 'PDF, WA, status.' },
 ] as const;
 
 type Totals = { subtotal: number; discount: number; tax: number; total: number };
@@ -282,7 +282,7 @@ function SendPanel() {
 
       <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
         <Check size={13} aria-hidden="true" className="text-mkt-field" />
-        Tanpa API WhatsApp: pesan dibuka di aplikasi WhatsApp kamu.
+        Tanpa API WhatsApp: WA dibuka, kamu tinggal kirim.
       </p>
     </div>
   );
@@ -420,8 +420,8 @@ export function Bench() {
     <section id="cara-kerja" className={MARKETING_SECTION}>
       <div className={MARKETING_BOX}>
         <SectionHead
-          title="Tiga langkah, lalu coba sendiri."
-          description="Angkanya benar-benar berubah."
+          title="Tiga langkah, coba sendiri."
+          description="Angkanya beneran berubah."
         />
 
         <ol className="mt-6 grid gap-x-10 sm:grid-cols-3">
@@ -458,7 +458,7 @@ export function Bench() {
         </ol>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="text-base font-semibold">Coba: satu nota, tiga momen.</h3>
+          <h3 className="text-base font-semibold">Coba sendiri: satu nota.</h3>
 
           <div role="tablist" aria-label="Bagian nota" className="flex items-center gap-1">
             <BenchTabButton
@@ -500,12 +500,12 @@ export function Bench() {
 }
 
 const FEATURES = [
-  'Diskon, pajak, pembulatan otomatis',
-  'PDF A4 dari dialog cetak',
-  'Pesan WhatsApp terisi',
-  'Pelanggan dan katalog tersimpan',
-  'Impor Excel atau CSV',
-  'Template dengan logo usaha',
+  'Diskon & pajak auto',
+  'PDF A4',
+  'Pesan WA auto isi',
+  'Data pelanggan kelar',
+  'Import Excel / CSV',
+  'Logo usaha sendiri',
 ] as const;
 
 /** `#fitur`: six tags rather than a page of sentences. */
@@ -513,7 +513,7 @@ export function FeatureList() {
   return (
     <section id="fitur" className={MARKETING_SECTION}>
       <div className={MARKETING_BOX}>
-        <SectionHead title="Yang sudah jalan." description="Ada di aplikasi hari ini." />
+        <SectionHead title="Fitur yang udah jalan." description="Semua ada di app hari ini." />
 
         <ul className="mt-6 flex flex-wrap gap-2">
           {FEATURES.map((feature) => (

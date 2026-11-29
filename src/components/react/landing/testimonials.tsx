@@ -9,17 +9,17 @@ import { MARKETING_H2 } from '../../../lib/ui/classes';
  */
 const TESTIMONIALS = [
   {
-    quote: 'Notanya terkirim sebelum pelanggan pergi.',
+    quote: 'Nota jadi sebelum pembeli pergi.',
     name: 'Rina',
     business: 'Katering Dapur Rina, Bandung',
   },
   {
-    quote: 'Dibuka dari HP, tanpa laptop.',
+    quote: 'Semua dari HP, no laptop.',
     name: 'Bayu',
     business: 'Toko Bangunan Bayu, Sleman',
   },
   {
-    quote: 'Yang belum lunas langsung kelihatan.',
+    quote: 'Yang belum lunas keliatan.',
     name: 'Sari',
     business: 'Salon Sari, Malang',
   },
@@ -41,7 +41,7 @@ export function Testimonials() {
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <h2 id="testimoni-title" className={MARKETING_H2}>
-          Kata pemilik usaha
+          Kata mereka
         </h2>
       </div>
 

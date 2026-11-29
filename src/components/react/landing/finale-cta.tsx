@@ -28,10 +28,10 @@ export function FinaleCta() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-5 py-12 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-16">
           <div className="max-w-lg">
             <h2 className="text-[clamp(1.7rem,3.6vw,2.5rem)] font-bold leading-[1.04] tracking-[-0.04em]">
-              <SplitWords text="Buat nota pertamamu." />
+              <SplitWords text="Gas bikin nota pertama." />
             </h2>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-white/80">
-              {['Gratis selamanya', 'Tanpa kartu kredit', 'PDF A4 siap cetak'].map((fact) => (
+              {['Gratis', 'No kartu kredit', 'PDF A4'].map((fact) => (
                 <li key={fact} className="flex items-center gap-1.5">
                   <Check size={13} aria-hidden="true" className="shrink-0 text-mkt-signal" />
                   {fact}
@@ -45,7 +45,7 @@ export function FinaleCta() {
               href="/register"
               className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-control bg-mkt-signal px-5 text-sm font-semibold text-ink transition-colors hover:bg-mkt-signal/90 focus-ring"
             >
-              Buat nota gratis
+              Gas sekarang
               <ArrowRight
                 size={16}
                 aria-hidden="true"
@@ -57,7 +57,7 @@ export function FinaleCta() {
               href="/pricing"
               className="inline-flex h-12 items-center rounded-control border border-white/35 px-4 text-sm font-medium text-white transition-colors hover:border-white/70 focus-ring"
             >
-              Lihat harga
+              Cek harga
             </a>
           </div>
         </div>

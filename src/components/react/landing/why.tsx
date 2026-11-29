@@ -6,20 +6,20 @@ import { SectionHead } from './section-head';
 
 /** The old way, crossed out one row at a time as the section comes in. */
 const WITHOUT = [
-  'Total dihitung di kalkulator',
-  'Nama pelanggan dicari di chat',
-  'PDF dibuat di aplikasi lain',
-  'Status bayar diingat sendiri',
-  'Rekap disusun dari buku',
+  'Hitung manual di kalkulator',
+  'Cari nomor di chat',
+  'PDF dari app lain',
+  'Status diingat-ingat',
+  'Rekap dari buku',
 ] as const;
 
 /** The same five, in Notain: one line each, ticked. */
 const WITH = [
-  'Total dihitung dari nota',
-  'Pelanggan tinggal dipilih',
-  'PDF A4 dari dialog cetak',
-  'Lunas ditandai di nota',
-  'Riwayat bisa diekspor',
+  'Hitung auto dari nota',
+  'Pelanggan tinggal pilih',
+  'PDF langsung jadi',
+  'Lunas tinggal tap',
+  'Rekap auto ekspor',
 ] as const;
 
 /**
@@ -32,8 +32,8 @@ export function Why() {
     <section id="kenapa" className={MARKETING_SECTION}>
       <div className={MARKETING_BOX}>
         <SectionHead
-          title="Kenapa pakai Notain?"
-          description="Nota salah nama atau salah total bikin pelanggan bertanya ulang."
+          title="Kenapa Notain?"
+          description="Nota salah nama atau salah total? Auto ribet."
         />
 
         <div className="mt-7 grid gap-8 sm:grid-cols-2 sm:gap-12">

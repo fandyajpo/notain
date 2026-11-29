@@ -81,7 +81,7 @@ export function FaqSection() {
       <div className={MARKETING_BOX}>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
           <div className="max-w-lg">
-            <h2 className={MARKETING_H2}>Masih ragu? Ini jawabannya.</h2>
+            <h2 className={MARKETING_H2}>Masih bingung?</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               Belum terjawab?{' '}
               <a

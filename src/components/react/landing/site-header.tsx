@@ -159,7 +159,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
               transition={{ type: 'spring', stiffness: 400, damping: 22 }}
               className="ml-1.5 inline-flex h-10 items-center rounded-control bg-mkt-field px-3.5 text-sm font-medium text-white shadow-accent focus-ring"
             >
-              Buat nota gratis
+              Gas bikin nota
             </motion.a>
           </nav>
 
@@ -171,7 +171,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
             onClick={() => setMenuOpen(false)}
             className="ml-auto inline-flex h-11 items-center rounded-control bg-mkt-field px-3 text-sm font-medium text-white shadow-accent focus-ring sm:hidden"
           >
-            Buat nota
+            Gas nota
           </a>
 
           {/* 44px: the one control a phone reaches for on every scroll. */}

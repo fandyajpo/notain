@@ -7,27 +7,27 @@ import { SectionHead } from './section-head';
 const MOMENTS = [
   {
     icon: Phone,
-    when: 'Pelanggan selesai pesan',
-    body: 'Kirim nota sebelum mereka pergi.',
-    uses: 'Hitung dan kirim',
+    when: 'Closingan',
+    body: 'Kirim nota sebelum pembeli cabut.',
+    uses: 'Hitung + kirim',
   },
   {
     icon: FileText,
-    when: 'Pesanan dikirim kurir',
-    body: 'PDF langsung terlampir.',
-    uses: 'PDF dan WhatsApp',
+    when: 'Kirim paket',
+    body: 'PDF langsung nempel di chat.',
+    uses: 'PDF + WhatsApp',
   },
   {
     icon: CircleDollarSign,
-    when: 'Tagihan belum dibayar',
-    body: 'Kirim ulang, lalu tandai lunas.',
+    when: 'Nunggak',
+    body: 'Kirim ulang, terus tap lunas.',
     uses: 'Status lunas',
   },
   {
     icon: CalendarDays,
     when: 'Akhir bulan',
-    body: 'Ekspor rekap ke Excel.',
-    uses: 'Riwayat dan ekspor',
+    body: 'Rekap auto, langsung ke Excel.',
+    uses: 'Riwayat + ekspor',
   },
 ] as const;
 
@@ -40,8 +40,8 @@ export function Moments() {
     <section id="kapan" className={MARKETING_SECTION}>
       <div className={MARKETING_BOX}>
         <SectionHead
-          title="Kapan kamu butuh Notain?"
-          description="Empat momen, semuanya selesai di satu akun."
+          title="Kapan butuh Notain?"
+          description="Empat momen yang paling sering kejadian."
         />
 
         <div className="mt-7 grid gap-x-12 sm:grid-cols-2">

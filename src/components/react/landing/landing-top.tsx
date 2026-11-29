@@ -38,7 +38,7 @@ export function LandingTop({ children }: Props) {
         <SiteHeader />
 
         <main id="konten" tabIndex={-1}>
-          <Hero ctaHref="/register" ctaLabel="Buat nota gratis" />
+          <Hero ctaHref="/register" ctaLabel="Gas bikin nota" />
 
           {children}
         </main>
