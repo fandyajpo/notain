@@ -1,36 +1,39 @@
+import { motion } from 'motion/react';
+import { CalendarDays, CircleDollarSign, FileText, Phone } from 'lucide-react';
 import { MARKETING_BOX, MARKETING_SECTION } from '../../../lib/ui/classes';
 import { SectionHead } from './section-head';
 
-/**
- * The four occasions a nota is actually needed. Each one names the part of the
- * app that answers it, so "when do I use this" has an answer and not a slogan.
- */
+/** Four objects, one per occasion: a phone, a file, a bill, a month. */
 const MOMENTS = [
   {
-    when: 'Pelanggan selesai memesan',
-    body: 'Catat barangnya, hitung total, lalu kirim notanya sebelum pelanggan pergi.',
+    icon: Phone,
+    when: 'Pelanggan selesai pesan',
+    body: 'Kirim nota sebelum mereka pergi.',
     uses: 'Hitung dan kirim',
   },
   {
+    icon: FileText,
     when: 'Pesanan dikirim kurir',
-    body: 'Lampirkan PDF ke WhatsApp. Nama, nomor, dan totalnya sudah ada di pesan.',
+    body: 'PDF langsung terlampir.',
     uses: 'PDF dan WhatsApp',
   },
   {
+    icon: CircleDollarSign,
     when: 'Tagihan belum dibayar',
-    body: 'Buka nota lamanya, kirim ulang, lalu tandai lunas saat uangnya masuk.',
+    body: 'Kirim ulang, lalu tandai lunas.',
     uses: 'Status lunas',
   },
   {
+    icon: CalendarDays,
     when: 'Akhir bulan',
-    body: 'Lihat nota bulan ini, cari yang belum lunas, lalu ekspor rekapnya.',
+    body: 'Ekspor rekap ke Excel.',
     uses: 'Riwayat dan ekspor',
   },
 ] as const;
 
 /**
- * `#kapan`: the moments, ruled like a form — one rule above each, no filled
- * cards, and every line starting at the heading's left edge.
+ * `#kapan`: four objects on four rules — an icon tile, a moment, one line.
+ * The icon lifts and tilts on hover, so the section moves under the hand.
  */
 export function Moments() {
   return (
@@ -38,15 +41,26 @@ export function Moments() {
       <div className={MARKETING_BOX}>
         <SectionHead
           title="Kapan kamu butuh Notain?"
-          description="Empat momen yang paling sering terjadi di usaha kecil. Semuanya selesai di satu akun."
+          description="Empat momen, semuanya selesai di satu akun."
         />
 
         <div className="mt-7 grid gap-x-12 sm:grid-cols-2">
           {MOMENTS.map((moment) => (
-            <article key={moment.when} className="border-t border-border py-5">
-              <h3 className="text-base font-semibold">{moment.when}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{moment.body}</p>
-              <p className="mt-3 text-xs font-medium text-mkt-field">{moment.uses}</p>
+            <article
+              key={moment.when}
+              className="group border-t border-border py-5 transition-colors hover:bg-mkt-wash"
+            >
+              <motion.span
+                aria-hidden="true"
+                whileHover={{ y: -3, rotate: -6 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 20 }}
+                className="flex size-10 items-center justify-center rounded-item border border-border bg-white text-mkt-field group-hover:border-mkt-field"
+              >
+                <moment.icon size={18} />
+              </motion.span>
+              <h3 className="mt-3 text-base font-semibold">{moment.when}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{moment.body}</p>
+              <p className="mt-2 text-xs font-medium text-mkt-field">{moment.uses}</p>
             </article>
           ))}
         </div>

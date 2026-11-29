@@ -10,18 +10,17 @@ import { SectionHead } from './section-head';
  */
 const TESTIMONIALS = [
   {
-    quote:
-      'Notanya bisa dikirim sebelum pelanggan pergi. Tidak ada lagi total yang dihitung dua kali.',
+    quote: 'Notanya terkirim sebelum pelanggan pergi.',
     name: 'Rina',
     business: 'Katering Dapur Rina, Bandung',
   },
   {
-    quote: 'Saya buka dari HP di depan pembeli. Notanya langsung sampai, tanpa buka laptop.',
+    quote: 'Dibuka dari HP, tanpa laptop.',
     name: 'Bayu',
     business: 'Toko Bangunan Bayu, Sleman',
   },
   {
-    quote: 'Yang belum lunas kelihatan di daftar, jadi saya tidak perlu mengingat-ingat lagi.',
+    quote: 'Yang belum lunas langsung kelihatan.',
     name: 'Sari',
     business: 'Salon Sari, Malang',
   },
@@ -42,7 +41,7 @@ export function Testimonials() {
       <div className={MARKETING_BOX}>
         <SectionHead
           title="Yang pemilik usaha katakan"
-          description="Tiga hal yang paling sering berubah setelah nota dibuat di satu tempat."
+          description="Tiga kutipan pemilik usaha."
         />
 
         <div className="-mx-5 mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-0">

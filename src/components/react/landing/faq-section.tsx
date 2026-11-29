@@ -90,7 +90,7 @@ export function FaqSection() {
               >
                 Kirim pertanyaan
               </a>{' '}
-              lewat halaman kontak, kami balas lewat email dalam 1–2 hari kerja.
+              lewat halaman kontak.
             </p>
           </div>
 

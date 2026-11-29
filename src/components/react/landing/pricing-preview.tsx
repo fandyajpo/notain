@@ -120,8 +120,7 @@ export function PricingPreview() {
         </div>
 
         <p className="mt-4 text-xs leading-relaxed text-muted">
-          Pembayaran Pro diproses lewat DOKU dan paket aktif otomatis setelah pembayaran
-          terkonfirmasi.
+          Pembayaran lewat DOKU. Aktif otomatis.
         </p>
       </div>
     </section>

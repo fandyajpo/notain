@@ -30,9 +30,6 @@ export function FinaleCta() {
             <h2 className="text-[clamp(1.7rem,3.6vw,2.5rem)] font-bold leading-[1.04] tracking-[-0.04em]">
               <SplitWords text="Buat nota pertamamu." />
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/90">
-              Akunmu menyimpan pelanggan, katalog, nota, dan status pembayaran.
-            </p>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-white/80">
               {['Gratis selamanya', 'Tanpa kartu kredit', 'PDF A4 siap cetak'].map((fact) => (
                 <li key={fact} className="flex items-center gap-1.5">

@@ -26,9 +26,6 @@ export function Audience() {
         <p className="text-sm leading-relaxed text-muted">
           warung, toko online, katering, salon, jasa servis, pekerja lepas, dan developer.
         </p>
-        <p className="text-xs leading-relaxed text-muted sm:ml-auto sm:text-right">
-          Satu akun untuk pelanggan, katalog, nota, dan status pembayaran.
-        </p>
       </div>
     </section>
   );

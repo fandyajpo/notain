@@ -1,6 +1,6 @@
 import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, CheckCheck, FileText, MessageCircle } from 'lucide-react';
 import { InvoicePreview } from '../invoice/invoice-preview';
 import { createSampleInvoice } from '../../../core/invoice/sample';
 import { BUILTIN_TEMPLATES } from '../../../core/template/builtins';
@@ -16,6 +16,13 @@ const TEMPLATES = BUILTIN_TEMPLATES.map((template) => ({
 
 /** Three facts a visitor can check before signing up. */
 const PROOF = ['Gratis selamanya', 'Tanpa pasang aplikasi', 'Data di akunmu'] as const;
+
+/** The objects the nota becomes, floating under it. */
+const CHIPS = [
+  { label: 'PDF A4', icon: FileText },
+  { label: 'WhatsApp', icon: MessageCircle },
+  { label: 'Lunas', icon: CheckCheck },
+] as const;
 
 /**
  * The nota being shown, on the blue field.
@@ -122,9 +129,25 @@ function PreviewStage() {
         </motion.span>
       </div>
 
-      <p className="mt-3 text-right text-xs text-white/80">
-        {TEMPLATES.length} template siap pakai, bisa diganti kapan saja.
-      </p>
+      <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
+        {CHIPS.map((chip, index) => (
+          <motion.span
+            key={chip.label}
+            initial={false}
+            animate={{ y: [0, -4, 0] }}
+            transition={{
+              duration: 3 + index * 0.5,
+              repeat: Infinity,
+              ease: 'easeInOut',
+              delay: index * 0.35,
+            }}
+            className="inline-flex items-center gap-1.5 rounded-pill border border-white/30 px-2.5 py-1.5 text-xs text-white"
+          >
+            <chip.icon size={12} aria-hidden="true" className="text-mkt-signal" />
+            {chip.label}
+          </motion.span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -159,9 +182,7 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
               transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
               className="mt-4 max-w-md text-[0.975rem] leading-relaxed text-white/90"
             >
-              Notain adalah buku nota digital untuk usaha kecil. Simpan pelanggan dan barang sekali,
-              lalu setiap nota berikutnya selesai dalam beberapa ketukan — PDF A4-nya siap kamu
-              lampirkan di WhatsApp.
+              Buku nota digital untuk usaha kecil: simpan sekali, kirim kapan saja.
             </motion.p>
 
             <motion.div

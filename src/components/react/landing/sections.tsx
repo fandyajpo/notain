@@ -4,6 +4,7 @@ import { Check, FileText, MessageCircle } from 'lucide-react';
 import { formatRupiah } from '../../../core/shared/money';
 import { MARKETING_BOX, MARKETING_SECTION } from '../../../lib/ui/classes';
 import { SectionHead } from './section-head';
+import { EASE } from './reveal';
 
 /**
  * The bench: three steps and the nota they produce.
@@ -16,18 +17,9 @@ import { SectionHead } from './section-head';
 
 /** A real sequence, so the numbers say the order rather than decorate it. */
 const STEPS = [
-  {
-    title: 'Simpan pelanggan dan barang',
-    body: 'Sekali saja. Nota berikutnya tinggal pilih dari daftar, tanpa mengetik ulang.',
-  },
-  {
-    title: 'Susun dan hitung',
-    body: 'Jumlah, diskon, pajak, dan catatan. Totalnya berubah saat angkanya berubah.',
-  },
-  {
-    title: 'Simpan PDF, kirim, tandai',
-    body: 'Berkas A4 dari dialog cetak, pesan WhatsApp sudah terisi, status dicatat di nota.',
-  },
+  { title: 'Simpan pelanggan dan barang', body: 'Sekali saja, lalu tinggal dipilih.' },
+  { title: 'Susun dan hitung', body: 'Diskon dan pajak ikut dihitung.' },
+  { title: 'Simpan PDF, kirim, tandai', body: 'PDF, WhatsApp, lalu tandai lunas.' },
 ] as const;
 
 type Totals = { subtotal: number; discount: number; tax: number; total: number };
@@ -429,15 +421,36 @@ export function Bench() {
       <div className={MARKETING_BOX}>
         <SectionHead
           title="Tiga langkah, lalu coba sendiri."
-          description="Bagian bawah ini benar-benar bekerja: angkanya berubah saat kamu menekannya."
+          description="Angkanya benar-benar berubah."
         />
 
         <ol className="mt-6 grid gap-x-10 sm:grid-cols-3">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="border-t-2 border-ink/15 pt-4">
-              <span className="till-figure text-xs font-semibold text-mkt-field">
+            <li key={step.title} className="pt-4">
+              {/* Each rule is drawn across its column, one after another, then
+                  the number pops: the page prints the sequence. */}
+              <motion.span
+                aria-hidden="true"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 0.5, delay: index * 0.12, ease: EASE }}
+                className="block h-0.5 origin-left bg-ink/15"
+              />
+              <motion.span
+                initial={{ scale: 0.7, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 380,
+                  damping: 18,
+                  delay: 0.2 + index * 0.12,
+                }}
+                className="till-figure mt-3 inline-block text-xs font-semibold text-mkt-field"
+              >
                 {index + 1}
-              </span>
+              </motion.span>
               <h3 className="mt-2 text-base font-semibold">{step.title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted">{step.body}</p>
             </li>
@@ -487,37 +500,34 @@ export function Bench() {
 }
 
 const FEATURES = [
-  'Nota dengan diskon, pajak, dan pembulatan otomatis',
-  'PDF A4 dari dialog cetak browser',
-  'Pesan WhatsApp terisi nomor, nama, dan total',
-  'Data pelanggan dan katalog tersimpan',
-  'Impor pelanggan dari Excel atau CSV',
-  'Template nota dengan logo usahamu',
+  'Diskon, pajak, pembulatan otomatis',
+  'PDF A4 dari dialog cetak',
+  'Pesan WhatsApp terisi',
+  'Pelanggan dan katalog tersimpan',
+  'Impor Excel atau CSV',
+  'Template dengan logo usaha',
 ] as const;
 
-/** `#fitur`: the list, as cells on a rule — no cards, no icons-in-boxes grid. */
+/** `#fitur`: six tags rather than a page of sentences. */
 export function FeatureList() {
   return (
     <section id="fitur" className={MARKETING_SECTION}>
       <div className={MARKETING_BOX}>
-        <SectionHead
-          title="Yang benar-benar sudah jalan."
-          description="Bukan rencana rilis: setiap baris di bawah ini ada di aplikasi hari ini."
-        />
+        <SectionHead title="Yang sudah jalan." description="Ada di aplikasi hari ini." />
 
-        <ul className="mt-7 grid gap-x-10 sm:grid-cols-2">
+        <ul className="mt-6 flex flex-wrap gap-2">
           {FEATURES.map((feature) => (
             <li
               key={feature}
-              className="flex items-start gap-2.5 border-b border-border py-3 text-sm"
+              className="flex items-center gap-1.5 rounded-pill border border-border px-3.5 py-2 text-sm transition-colors hover:border-mkt-field hover:text-mkt-field"
             >
               <Check
-                size={16}
+                size={14}
                 strokeWidth={2.5}
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-mkt-field"
+                className="shrink-0 text-mkt-field"
               />
-              <span>{feature}</span>
+              {feature}
             </li>
           ))}
         </ul>
