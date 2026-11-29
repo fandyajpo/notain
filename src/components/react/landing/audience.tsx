@@ -1,31 +1,51 @@
+/** The shop types as objects on a band that slides; no sentence. */
+const TYPES = [
+  'Warung',
+  'Toko online',
+  'Katering',
+  'Salon',
+  'Jasa servis',
+  'Pekerja lepas',
+  'Developer',
+] as const;
+
 /**
- * `#untuk-siapa`: who the product is for.
+ * `#untuk-siapa`: a band of objects rather than a list of words.
  *
- * A shop's nota is the same document behind a warung counter and in a
- * developer's terminal, so this is a sentence rather than a band of scrolling
- * chips: the reader gets the whole list at a glance instead of waiting for a
- * marquee to come round.
- *
- * It carries two lines, not one: a single 14px line in a full-width band reads
- * as a strip that lost the rest of its content.
- *
- * The footer links here, so the section has to be a section: an id, a name and a
- * heading. A jump target with no title looks like a link that does nothing.
+ * The band is two copies of the same row, so translating it by half loops with no
+ * seam. It pauses under a pointer, and `prefers-reduced-motion` freezes it. The
+ * heading stays for the footer's jump target and for screen readers, hidden from
+ * the page: the objects are the section.
  */
 export function Audience() {
   return (
     <section
       id="untuk-siapa"
       aria-labelledby="untuk-siapa-title"
-      className="scroll-mt-20 border-b border-border bg-white"
+      className="scroll-mt-20 overflow-hidden border-b border-border bg-white py-5"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-5 sm:flex-row sm:items-baseline sm:gap-4 sm:px-8">
-        <h2 id="untuk-siapa-title" className="shrink-0 text-sm font-semibold">
-          Dipakai oleh
-        </h2>
-        <p className="text-sm leading-relaxed text-muted">
-          warung, toko online, katering, salon, jasa servis, pekerja lepas, dan developer.
-        </p>
+      <h2 id="untuk-siapa-title" className="sr-only">
+        Dipakai oleh
+      </h2>
+
+      <div className="flex w-max animate-mkt-marquee items-center gap-3 hover:[animation-play-state:paused] [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        {[0, 1].map((copy) => (
+          <div
+            key={copy}
+            aria-hidden={copy === 1 ? 'true' : undefined}
+            className="flex items-center gap-3"
+          >
+            {TYPES.map((type) => (
+              <span
+                key={`${copy}-${type}`}
+                className="inline-flex items-center gap-2 rounded-pill border border-border px-4 py-2 text-sm"
+              >
+                <span aria-hidden="true" className="size-1.5 rounded-pill bg-mkt-field" />
+                {type}
+              </span>
+            ))}
+          </div>
+        ))}
       </div>
     </section>
   );

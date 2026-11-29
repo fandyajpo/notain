@@ -257,6 +257,22 @@
   animation: receipt-print 900ms var(--ease-smooth) both;
 }
 
+/* ---- The object band under the hero: the shop types slide past, and stop
+   when the reader points at them. `prefers-reduced-motion` freezes it. */
+@keyframes mkt-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-mkt-marquee {
+  animation: mkt-marquee 34s linear infinite;
+}
+
 @layer base {  /*
    * Keyboard focus is visible on every interactive element, once, here.
    * `:where()` keeps the specificity at zero so a component rule can still

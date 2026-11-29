@@ -82,7 +82,26 @@ function PreviewStage() {
           top of the sheet at a readable width instead. */}
       <div className="relative mt-6">
         <div className="relative h-[21rem] overflow-hidden sm:h-[24rem]">
-          <motion.div style={reduced ? undefined : { rotate: lean }} className="relative">
+          {/* Two sheets fanned behind the front one: the pile a shop keeps,
+              spreading out as the page opens. Decoration, hidden from AT. */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ rotate: 0, y: 10, opacity: 0 }}
+            whileInView={{ rotate: -4, y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ type: 'spring', stiffness: 150, damping: 18, delay: 0.1 }}
+            className="absolute inset-x-6 top-1 h-24 rounded-[1rem] bg-card"
+          />
+          <motion.div
+            aria-hidden="true"
+            initial={{ rotate: 0, y: 10, opacity: 0 }}
+            whileInView={{ rotate: 2.5, y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ type: 'spring', stiffness: 150, damping: 18, delay: 0.2 }}
+            className="absolute inset-x-3 top-0 h-24 rounded-[1rem] bg-card"
+          />
+
+          <motion.div style={reduced ? undefined : { rotate: lean }} className="relative mt-4">
             {/* A CSS animation, not a motion component: it starts on the first
                 paint, so the sheet is on the page even before the island
                 hydrates. Reduced motion collapses it to its end state. */}
