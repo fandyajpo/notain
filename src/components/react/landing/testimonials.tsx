@@ -1,5 +1,4 @@
-import { MARKETING_BOX, MARKETING_SECTION } from '../../../lib/ui/classes';
-import { SectionHead } from './section-head';
+import { MARKETING_H2 } from '../../../lib/ui/classes';
 
 /**
  * Three quotes, one per kind of small business.
@@ -27,37 +26,48 @@ const TESTIMONIALS = [
 ] as const;
 
 /**
- * `#testimoni`: quotes written on the same paper as everything else — a dashed
- * top edge, no card, no shadow.
+ * `#testimoni`: a band of quote objects that never stops.
  *
- * A snap rail on a phone (one quote per swipe) and three columns from `sm` up:
- * the same markup, so the section never renders twice. Each figure is a column
- * whose quote takes the slack, so the three attributions sit on one line however
- * long the quotes are.
+ * The row is two copies of the same list, so translating it by half loops with
+ * no seam. It pauses under a pointer and `prefers-reduced-motion` freezes it;
+ * the second copy is hidden from assistive tech so no quote is read twice.
  */
 export function Testimonials() {
   return (
-    <section id="testimoni" className={MARKETING_SECTION}>
-      <div className={MARKETING_BOX}>
-        <SectionHead
-          title="Yang pemilik usaha katakan"
-          description="Tiga kutipan pemilik usaha."
-        />
+    <section
+      id="testimoni"
+      aria-labelledby="testimoni-title"
+      className="scroll-mt-20 overflow-hidden border-t border-border bg-white py-10 sm:py-14"
+    >
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <h2 id="testimoni-title" className={MARKETING_H2}>
+          Kata pemilik usaha
+        </h2>
+      </div>
 
-        <div className="-mx-5 mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-0">
-          {TESTIMONIALS.map((item) => (
-            <figure
-              key={item.name}
-              className="flex min-w-[82%] shrink-0 snap-start flex-col border-t border-dashed border-rule pt-4 sm:h-full sm:min-w-0"
+      <div className="mt-6 overflow-hidden">
+        <div className="flex w-max animate-mkt-marquee gap-4 hover:[animation-play-state:paused] [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              aria-hidden={copy === 1 ? 'true' : undefined}
+              className="flex gap-4"
             >
-              <blockquote className="flex-1 text-[0.975rem] leading-relaxed">
-                “{item.quote}”
-              </blockquote>
-              <figcaption className="mt-3 text-sm">
-                <span className="font-medium">{item.name}</span>
-                <span className="mt-0.5 block text-xs text-muted">{item.business}</span>
-              </figcaption>
-            </figure>
+              {TESTIMONIALS.map((item) => (
+                <figure
+                  key={`${copy}-${item.name}`}
+                  className="w-[19rem] shrink-0 rounded-card border border-border p-5"
+                >
+                  <blockquote className="text-sm leading-relaxed">
+                    “{item.quote}”
+                  </blockquote>
+                  <figcaption className="mt-3 text-sm">
+                    <span className="font-medium">{item.name}</span>
+                    <span className="mt-0.5 block text-xs text-muted">{item.business}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           ))}
         </div>
       </div>
