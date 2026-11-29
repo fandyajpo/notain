@@ -1,5 +1,5 @@
-import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useMemo, useRef, useState } from 'react';
+import { motion, MotionConfig } from 'motion/react';
+import { useMemo, useState } from 'react';
 import { ArrowRight, Check, CheckCheck, FileText, MessageCircle } from 'lucide-react';
 import { InvoicePreview } from '../invoice/invoice-preview';
 import { createSampleInvoice } from '../../../core/invoice/sample';
@@ -28,21 +28,15 @@ const CHIPS = [
  * The nota being shown, on the blue field.
  *
  * The sheet is printed onto the page top down and then stamped: the page's one
- * entrance. It also leans while it is below the fold and straightens as the
- * reader scrolls it into place, which is a transform on the wrapper rather than
- * a second animation.
+ * entrance. It used to lean with the scroll as well, and that previous rotate
+ * cut its left and right corners off against the frame — one movement is enough.
  */
 function PreviewStage() {
   const [templateId, setTemplateId] = useState(BUILTIN_TEMPLATES[0]?.id ?? '');
   const sample = useMemo(() => createSampleInvoice(new Date(Date.UTC(2026, 9, 8))), []);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({ target: stageRef, offset: ['start end', 'end start'] });
-  const lean = useTransform(scrollYProgress, [0, 0.55, 1], [-5, 0, 4]);
 
   return (
-    <div ref={stageRef} className="relative mx-auto w-full max-w-[23rem]">
+    <div className="relative mx-auto w-full max-w-[23rem]">
       {/* The template switch is a rule with words on it: the sheet below is the
           subject, so the control does not get a pill or a box of its own. */}
       <div
@@ -81,32 +75,34 @@ function PreviewStage() {
           tall with the text floating in the middle of it; the frame shows the
           top of the sheet at a readable width instead. */}
       <div className="relative mt-6">
-        <div className="relative h-[21rem] overflow-hidden sm:h-[24rem]">
+        <div className="relative h-[21rem] overflow-hidden px-4 sm:h-[24rem] sm:px-5">
           {/* Two sheets fanned behind the front one: the pile a shop keeps,
-              spreading out as the page opens. Decoration, hidden from AT. */}
+              spreading out as the page opens. Decoration, hidden from AT. They
+              are a little wider than the sheet, so the frame's padding is where
+              their corners turn. */}
           <motion.div
             aria-hidden="true"
             initial={{ rotate: 0, y: 10, opacity: 0 }}
-            whileInView={{ rotate: -4, y: 0, opacity: 1 }}
+            whileInView={{ rotate: -3, y: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ type: 'spring', stiffness: 150, damping: 18, delay: 0.1 }}
-            className="absolute inset-x-6 top-1 h-24 rounded-[1rem] bg-card"
+            className="absolute inset-x-2 top-1 h-24 rounded-[1rem] bg-card"
           />
           <motion.div
             aria-hidden="true"
             initial={{ rotate: 0, y: 10, opacity: 0 }}
-            whileInView={{ rotate: 2.5, y: 0, opacity: 1 }}
+            whileInView={{ rotate: 2, y: 0, opacity: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ type: 'spring', stiffness: 150, damping: 18, delay: 0.2 }}
-            className="absolute inset-x-3 top-0 h-24 rounded-[1rem] bg-card"
+            className="absolute inset-x-1 top-0 h-24 rounded-[1rem] bg-card"
           />
 
-          <motion.div style={reduced ? undefined : { rotate: lean }} className="relative mt-4">
+          <div className="relative mt-4">
             {/* A CSS animation, not a motion component: it starts on the first
                 paint, so the sheet is on the page even before the island
                 hydrates. Reduced motion collapses it to its end state. */}
             <div className="animate-receipt-print">
-              <TiltCard max={5}>
+              <TiltCard max={3}>
                 <div className="receipt-sheet rounded-[1rem] p-1.5 shadow-[0_28px_64px_-28px_rgba(6,15,60,0.7)]">
                   <InvoicePreview
                     business={sample.business}
@@ -118,7 +114,7 @@ function PreviewStage() {
                 </div>
               </TiltCard>
             </div>
-          </motion.div>
+          </div>
 
           {/* The lower half of this fade is solid field colour, so the last rows
               of the sheet disappear completely instead of a phone number being
