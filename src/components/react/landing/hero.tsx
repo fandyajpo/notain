@@ -1,8 +1,9 @@
 import { motion, MotionConfig } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { ArrowRight, Check, CheckCheck, FileText, MessageCircle } from 'lucide-react';
-import { InvoicePreview } from '../invoice/invoice-preview';
+import { calculateTotals } from '../../../core/invoice/calculator';
 import { createSampleInvoice } from '../../../core/invoice/sample';
+import { formatRupiah } from '../../../core/shared/money';
 import { BUILTIN_TEMPLATES } from '../../../core/template/builtins';
 import { resolveTemplate } from '../../../core/template/resolve';
 import { EASE, SplitWords } from './reveal';
@@ -23,34 +24,41 @@ const CHIPS = [
   { label: 'Lunas', icon: CheckCheck },
 ] as const;
 
+function initials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
+
 /**
- * The nota on the blue field: the whole sheet, never cropped.
+ * The nota in the hero: a ticket, not the whole document.
  *
- * It used to sit in a fixed frame with a fade at the bottom, and the cut landed
- * on a row of the document — which reads as a broken sheet, not as a preview.
- * The hero now shows one page's worth: letterhead, customer, items, total,
- * payment. The greeting and the note stay in the app, so the sheet is A4-shaped
- * and fits without a frame.
+ * The full sheet is two screens tall next to the pitch, and a frame around it
+ * always ends up cutting a row. The hero shows the part a buyer recognises —
+ * who, what, how much, paid — and the demo below is where the whole document
+ * and its calculator live. The template tabs change its ink, which is what a
+ * template actually changes.
  */
 function PreviewStage() {
   const [templateId, setTemplateId] = useState(BUILTIN_TEMPLATES[0]?.id ?? '');
   const sample = useMemo(() => createSampleInvoice(new Date(Date.UTC(2026, 9, 8))), []);
-
-  // One page: the same numbers the sections quote (Rp88.578), without the two
-  // paragraphs that would push the sheet past a page.
-  const draft = useMemo(
-    () => ({
-      ...sample.draft,
-      sections: { header: '', content: '', footer: sample.draft.sections.footer },
-      notes: '',
-    }),
+  const template = resolveTemplate(templateId);
+  const totals = useMemo(
+    () =>
+      calculateTotals({
+        items: sample.draft.items,
+        discount: sample.draft.discount,
+        tax: sample.draft.tax,
+      }),
     [sample],
   );
+  const issuer = sample.business.businessName || sample.business.name;
 
   return (
     <div className="relative mx-auto w-full max-w-[22rem]">
-      {/* The template switch is a rule with words on it: the sheet below is the
-          subject, so the control does not get a pill or a box of its own. */}
       <div
         role="tablist"
         aria-label="Pilih tampilan nota"
@@ -82,36 +90,66 @@ function PreviewStage() {
         })}
       </div>
 
-      <div className="relative mt-5">
-        {/* A CSS animation, not a motion component: it starts on the first paint,
-            so the sheet is on the page even before the island hydrates. Reduced
-            motion collapses it to its end state. */}
-        <div className="animate-receipt-print">
-          <TiltCard max={3}>
-            <div className="receipt-sheet rounded-[1rem] p-2 shadow-[0_28px_64px_-28px_rgba(6,15,60,0.7)]">
-              <InvoicePreview
-                business={sample.business}
-                invoice={draft}
-                template={resolveTemplate(templateId)}
-                className="shadow-none"
-                compact
-              />
-            </div>
-          </TiltCard>
-        </div>
+      {/* A CSS animation, not a motion component: it starts on the first paint,
+          so the ticket is on the page even before the island hydrates. */}
+      <div className="animate-receipt-print mt-5">
+        <TiltCard max={4}>
+          <div className="receipt-sheet rounded-[1rem] px-5 py-4 shadow-[0_28px_64px_-28px_rgba(6,15,60,0.7)]">
+            <div className="flex items-start justify-between gap-3 border-b border-rule pb-3">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span
+                  className="flex size-9 shrink-0 items-center justify-center rounded-control text-xs font-semibold"
+                  style={{ backgroundColor: template.theme.accentSoft, color: template.theme.accent }}
+                >
+                  {initials(issuer)}
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold">{issuer}</p>
+                  <p className="till-figure text-xs text-muted">{sample.draft.invoiceNumber}</p>
+                </div>
+              </div>
 
-        {/* Stamped on the sheet's lower corner, the way a shop stamps a nota —
-            it moves with the sheet and never overlaps a line of it. */}
-        <motion.span
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 1.4, rotate: -14 }}
-          whileInView={{ opacity: 1, scale: 1, rotate: -8 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.5 }}
-          className="receipt-stamp absolute -bottom-3 right-4 bg-mkt-signal text-ink"
-        >
-          {sample.business.name}
-        </motion.span>
+              {/* The stamp lands when the ticket does. */}
+              <motion.span
+                initial={{ opacity: 0, scale: 1.4, rotate: -14 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: -8 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.45 }}
+                className="receipt-stamp shrink-0 bg-mkt-signal text-ink"
+              >
+                Lunas
+              </motion.span>
+            </div>
+
+            <ul className="mt-3 space-y-1.5 text-sm">
+              {sample.draft.items.map((item) => (
+                <li key={item.id} className="flex items-baseline justify-between gap-3">
+                  <span className="min-w-0 truncate">
+                    {item.name}
+                    <span className="text-muted"> ×{item.quantity}</span>
+                  </span>
+                  <span className="till-figure shrink-0">
+                    {formatRupiah(item.unitPrice * item.quantity)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-3 flex items-baseline justify-between border-t border-rule pt-2">
+              <span className="text-sm font-medium">Total</span>
+              <span
+                className="till-figure text-lg font-semibold"
+                style={{ color: template.theme.accent }}
+              >
+                {formatRupiah(totals.total)}
+              </span>
+            </div>
+
+            <p className="till-figure mt-2 truncate text-xs text-muted">
+              {sample.draft.customerName} · {sample.draft.customerPhone}
+            </p>
+          </div>
+        </TiltCard>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
@@ -150,7 +188,7 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative bg-mkt-field mkt-grid text-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-10 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center lg:gap-16 lg:pb-14 lg:pt-16">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-10 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center lg:gap-16 lg:pb-12 lg:pt-14">
           <div>
             <h1 className="text-balance text-[clamp(2.1rem,5.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.04em]">
               <SplitWords text="Bikin nota, hitung auto," className="block" delay={0.05} immediate />
