@@ -1,6 +1,6 @@
-import { motion, MotionConfig } from 'motion/react';
-import { useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useMemo, useRef, useState } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
 import { InvoicePreview } from '../invoice/invoice-preview';
 import { createSampleInvoice } from '../../../core/invoice/sample';
 import { BUILTIN_TEMPLATES } from '../../../core/template/builtins';
@@ -8,32 +8,40 @@ import { resolveTemplate } from '../../../core/template/resolve';
 import { EASE, SplitWords } from './reveal';
 import { MagneticButton, TiltCard } from './interactive';
 
-/** One tab per built-in template, so the landing page can never disagree with the picker. */
+/** One tab per built-in template, so the landing can never disagree with the picker. */
 const TEMPLATES = BUILTIN_TEMPLATES.map((template) => ({
   id: template.id,
   label: template.name,
 }));
 
+/** Three facts a visitor can check before signing up. */
+const PROOF = ['Gratis selamanya', 'Tanpa pasang aplikasi', 'Data di akunmu'] as const;
+
 /**
- * The invoice sample lives here so the sheet and the sections below it agree on
- * the numbers. Each tab resolves a different built-in template, so what the
- * landing page shows is exactly what the picker offers.
+ * The nota being shown, on the blue field.
+ *
+ * The sheet is printed onto the page top down and then stamped: the page's one
+ * entrance. It also leans while it is below the fold and straightens as the
+ * reader scrolls it into place, which is a transform on the wrapper rather than
+ * a second animation.
  */
 function PreviewStage() {
   const [templateId, setTemplateId] = useState(BUILTIN_TEMPLATES[0]?.id ?? '');
   const sample = useMemo(() => createSampleInvoice(new Date(Date.UTC(2026, 9, 8))), []);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ['start end', 'end start'] });
+  const lean = useTransform(scrollYProgress, [0, 0.55, 1], [-5, 0, 4]);
 
   return (
-    <div className="relative mx-auto w-full max-w-[25rem]">
-      {/* Template switch as a rule with three words on it: the sheet below is
-          the subject, so the control does not get a pill of its own. */}
-      <motion.div
+    <div ref={stageRef} className="relative mx-auto w-full max-w-[23rem]">
+      {/* The template switch is a rule with words on it: the sheet below is the
+          subject, so the control does not get a pill or a box of its own. */}
+      <div
         role="tablist"
         aria-label="Pilih tampilan nota"
-        initial={false}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.6, ease: EASE }}
-        className="flex items-center gap-1 border-b border-rule"
+        className="flex items-center gap-1 border-b border-white/25"
       >
         {TEMPLATES.map((item) => {
           const active = item.id === templateId;
@@ -45,27 +53,23 @@ function PreviewStage() {
               aria-selected={active}
               onClick={() => setTemplateId(item.id)}
               className={`relative px-2.5 py-2.5 text-sm font-medium transition-colors focus-ring ${
-                active ? 'text-ink' : 'text-muted hover:text-ink'
+                active ? 'text-white' : 'text-white/80 hover:text-white'
               }`}
             >
               {item.label}
               {active && (
                 <motion.span
                   layoutId="hero-template-tab"
-                  className="absolute inset-x-2 -bottom-px h-0.5 bg-accent"
+                  className="absolute inset-x-2 -bottom-px h-0.5 bg-mkt-signal"
                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                 />
               )}
             </button>
           );
         })}
-      </motion.div>
+      </div>
 
-      {/* The page's one authored moment: the sheet is printed onto the page, top
-          down, so the first thing the eye follows is the document itself. The
-          stamp sits outside the clip wrapper — a sheet printing over it would
-          slice the ink in half mid-word. */}
-      <div className="relative mt-4">
+      <motion.div style={reduced ? undefined : { rotate: lean }} className="relative mt-4">
         <motion.div
           initial={{ clipPath: 'inset(0 0 100% 0)' }}
           whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
@@ -73,7 +77,7 @@ function PreviewStage() {
           transition={{ duration: 0.9, ease: EASE }}
         >
           <TiltCard max={5}>
-            <div className="receipt-sheet rounded-[1rem] p-1.5 shadow-popover">
+            <div className="receipt-sheet rounded-[1rem] p-1.5 shadow-[0_28px_64px_-28px_rgba(6,15,60,0.7)]">
               <InvoicePreview
                 business={sample.business}
                 invoice={sample.draft}
@@ -84,17 +88,24 @@ function PreviewStage() {
           </TiltCard>
         </motion.div>
 
+        {/* The stamp sits outside the clip wrapper: a sheet printing over it
+            would slice the ink in half mid-word. Yellow, because on the field a
+            white chip reads as part of the page rather than as a stamp. */}
         <motion.span
           aria-hidden="true"
-          initial={{ opacity: 0, scale: 1.4, rotate: -7 }}
-          whileInView={{ opacity: 0.85, scale: 1, rotate: -7 }}
+          initial={{ opacity: 0, scale: 1.5, rotate: -14 }}
+          whileInView={{ opacity: 1, scale: 1, rotate: -8 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.5 }}
-          className="receipt-stamp absolute -top-3 right-6 bg-card text-accent"
+          className="receipt-stamp absolute -top-3 right-5 bg-mkt-signal text-ink"
         >
           {sample.business.name}
         </motion.span>
-      </div>
+      </motion.div>
+
+      <p className="mt-3 text-right text-xs text-white/80">
+        {TEMPLATES.length} template siap pakai, bisa diganti kapan saja.
+      </p>
     </div>
   );
 }
@@ -102,84 +113,84 @@ function PreviewStage() {
 type Props = {
   ctaHref: string;
   ctaLabel: string;
-  secondaryHref?: string;
-  secondaryLabel?: string;
 };
 
 /**
- * The first screen: the promise on the left, the document on the right.
+ * The first screen: the promise and the brand on the left, the nota on the
+ * right, both standing on the page's one blue field.
  *
- * Two columns rather than a centered stack — a shop's letterhead sits beside
- * the nota it belongs to, and the page reaches the product without a scroll.
+ * Two columns rather than a centered stack — a shop's letterhead sits beside the
+ * nota it belongs to — and the field is full-bleed, so the page opens like a
+ * shopfront instead of a document with a coloured band in it.
  */
-export function Hero({ ctaHref, ctaLabel, secondaryHref, secondaryLabel }: Props) {
+export function Hero({ ctaHref, ctaLabel }: Props) {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="grid gap-10 pb-12 pt-8 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-start lg:gap-14 lg:pb-14 lg:pt-12">
-        <div>
-          <h1 className="text-balance text-[clamp(1.9rem,4.4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
-            <SplitWords text="Buat nota lebih rapi." className="block" delay={0.08} immediate />
-            <SplitWords
-              text="Biar urusan usaha lebih mudah."
-              className="block"
-              delay={0.24}
-              immediate
-            />
-          </h1>
+      <section className="relative bg-mkt-field mkt-grid text-white">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-10 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:items-center lg:gap-16 lg:pb-14 lg:pt-16">
+          <div>
+            <h1 className="text-balance text-[clamp(2.1rem,5.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+              <SplitWords text="Buat nota, hitung total," className="block" delay={0.05} immediate />
+              <SplitWords text="kirim dari HP." className="block" delay={0.2} immediate />
+            </h1>
 
-          <motion.p
-            initial={false}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.45, ease: EASE }}
-            className="mt-4 max-w-md text-base leading-relaxed text-muted"
-          >
-            Catat barang, hitung total, simpan PDF-nya. Pesan WhatsApp sudah terisi nomor dan
-            nominalnya, jadi kamu tinggal melampirkan berkasnya.
-          </motion.p>
-
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.55, ease: EASE }}
-            className="mt-6 flex flex-wrap items-center gap-2.5"
-          >
-            <MagneticButton
-              href={ctaHref}
-              className="group inline-flex h-11 items-center gap-2 rounded-control bg-accent px-5 text-sm font-medium text-accent-foreground shadow-accent transition-colors hover:bg-accent/90 focus-ring"
+            <motion.p
+              initial={false}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
+              className="mt-4 max-w-md text-[0.975rem] leading-relaxed text-white/90"
             >
-              {ctaLabel}
-              <ArrowRight
-                size={16}
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </MagneticButton>
+              Notain adalah buku nota digital untuk usaha kecil. Simpan pelanggan dan barang sekali,
+              lalu setiap nota berikutnya selesai dalam beberapa ketukan — PDF A4-nya siap kamu
+              lampirkan di WhatsApp.
+            </motion.p>
 
-            {secondaryHref && secondaryLabel && (
-              <a
-                href={secondaryHref}
-                className="inline-flex h-11 items-center rounded-control border border-rule px-4 text-sm font-medium transition-colors hover:border-ink/30 focus-ring"
+            <motion.div
+              initial={false}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
+              className="mt-7 flex flex-wrap items-center gap-3"
+            >
+              <MagneticButton
+                href={ctaHref}
+                className="group inline-flex h-12 items-center gap-2 rounded-control bg-mkt-signal px-5 text-sm font-semibold text-ink transition-colors hover:bg-mkt-signal/90 focus-ring"
               >
-                {secondaryLabel}
-              </a>
-            )}
-          </motion.div>
+                {ctaLabel}
+                <ArrowRight
+                  size={16}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </MagneticButton>
 
-          <p className="mt-4 text-xs text-muted">
-            Gratis selamanya, tanpa kartu kredit. PDF A4 siap dicetak.
-          </p>
+              <a
+                href="#contoh"
+                className="inline-flex h-12 items-center rounded-control border border-white/35 px-4 text-sm font-medium text-white transition-colors hover:border-white/70 focus-ring"
+              >
+                Lihat contoh nota
+              </a>
+            </motion.div>
+
+            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/80">
+              {PROOF.map((fact) => (
+                <li key={fact} className="flex items-center gap-1.5">
+                  <Check size={13} aria-hidden="true" className="shrink-0 text-mkt-signal" />
+                  {fact}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div id="contoh" className="scroll-mt-24">
+            <PreviewStage />
+          </div>
         </div>
 
-        <motion.div
-          id="contoh"
-          initial={false}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.2 }}
-          className="scroll-mt-24"
-        >
-          <PreviewStage />
-        </motion.div>
-      </div>
+        {/* The tear line of the roll: the field ends where a receipt does. */}
+        <div aria-hidden="true" className="mx-auto w-full max-w-6xl px-5 pb-5 sm:px-8">
+          <div className="h-0 border-t-2 border-dashed border-white/25" />
+        </div>
+      </section>
     </MotionConfig>
   );
 }

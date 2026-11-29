@@ -65,7 +65,7 @@ function PlanCard({ plan, delay }: { plan: Plan; delay: number }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay, ease: EASE }}
       className={`relative flex flex-col rounded-card border bg-card p-5 sm:p-6 ${
-        primary ? 'border-accent' : 'border-rule'
+        primary ? 'border-accent' : 'border-border'
       }`}
     >
       <div className="flex items-center justify-between gap-3">
@@ -116,7 +116,7 @@ function PlanCard({ plan, delay }: { plan: Plan; delay: number }) {
         )}
       </div>
 
-      <p className="mt-6 border-t border-rule pt-4 text-sm font-medium">Yang kamu dapat</p>
+      <p className="mt-6 border-t border-border pt-4 text-sm font-medium">Yang kamu dapat</p>
       <ul className="mt-3 space-y-2.5">
         {benefits.map((benefit) => (
           <li key={benefit} className="flex items-start gap-3 text-sm leading-relaxed">

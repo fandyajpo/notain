@@ -147,17 +147,20 @@ export const PAGE_GAP = 'flex flex-col gap-6';
 /**
  * The public marketing pages' rhythm.
  *
- * The landing is one sheet of paper: a hairline separates two sections and one
- * inner box holds all of them, so their padding and their rules cannot drift
- * apart. Before this, every section retyped `mx-auto max-w-6xl px-5 py-20
- * sm:py-28` and the page grew to eleven screens of nearly identical bands.
+ * The page is one document: a hairline separates two sections and one inner box
+ * holds all of them, so their padding and their rules cannot drift apart. The
+ * rule is the neutral `border`, not the warm `rule` a sheet of paper is drawn
+ * with — the page is the screen, and the nota is the only paper on it.
  */
-export const MARKETING_SECTION = 'scroll-mt-20 border-t border-rule';
+export const MARKETING_SECTION = 'scroll-mt-20 border-t border-border';
 export const MARKETING_BOX = 'mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-14';
 
 /** Section heading of the public site: one size for the whole page. */
 export const MARKETING_H2 =
-  'text-[clamp(1.375rem,2.6vw,1.75rem)] font-semibold leading-[1.15] tracking-[-0.02em]';
+  'text-balance text-[clamp(1.5rem,2.8vw,2rem)] font-semibold leading-[1.1] tracking-[-0.035em]';
+
+/** The sentence that follows a heading: one width, one size, one ink. */
+export const MARKETING_LEAD = 'mt-2 max-w-md text-sm leading-relaxed text-muted';
 
 /**
  * Color treatments for sidebar/mobile nav links. SSR class lists and the

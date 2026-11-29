@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react';
 import { EASE } from './reveal';
 import { PLAN_PRICES } from '../../../core/billing/plan-benefits';
 import { FREE_PLAN_LIMITS } from '../../../core/billing/plans';
-import { MARKETING_H2, MARKETING_SECTION } from '../../../lib/ui/classes';
+import { MARKETING_BOX, MARKETING_H2, MARKETING_SECTION } from '../../../lib/ui/classes';
 
 /**
  * Every answer here is verified against the implementation: the print-based
@@ -66,16 +66,36 @@ const FAQS = [
   },
 ];
 
-/** FAQ accordion: one panel open at a time, height animated with motion. */
+/**
+ * `#faq`: the questions on the right, the heading and the way out on the left.
+ *
+ * One panel open at a time, height animated with motion. The contact link sits
+ * with the heading instead of in a card of its own, so a reader whose question
+ * is not here does not have to scroll to the bottom to ask it.
+ */
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section id="faq" className={MARKETING_SECTION}>
-      <div className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
-        <h2 className={MARKETING_H2}>Masih ragu? Ini jawabannya.</h2>
+      <div
+        className={`${MARKETING_BOX} lg:grid lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-12`}
+      >
+        <div>
+          <h2 className={MARKETING_H2}>Masih ragu? Ini jawabannya.</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Belum terjawab?{' '}
+            <a
+              href="/contact"
+              className="font-medium text-mkt-field underline underline-offset-2 focus-ring"
+            >
+              Kirim pertanyaan
+            </a>{' '}
+            lewat halaman kontak, kami balas lewat email dalam 1–2 hari kerja.
+          </p>
+        </div>
 
-        <div className="mt-4 divide-y divide-rule border-y border-rule">
+        <div className="mt-6 divide-y divide-border border-y border-border lg:mt-0">
           {FAQS.map(({ question, answer }, index) => {
             const open = openIndex === index;
             return (
@@ -84,7 +104,7 @@ export function FaqSection() {
                   type="button"
                   aria-expanded={open}
                   onClick={() => setOpenIndex(open ? null : index)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-sm font-medium focus-ring"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-3 text-left text-sm font-medium focus-ring"
                 >
                   {question}
                   <ChevronDown

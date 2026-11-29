@@ -21,7 +21,7 @@ export function PricingTop({ children }: { children: ReactNode }) {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent will-change-transform"
+        className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-mkt-signal will-change-transform"
       />
 
       <SiteHeader anchorPrefix="/" />

@@ -1,19 +1,22 @@
 import { MotionConfig } from 'motion/react';
 import { Audience } from './audience';
-import { Bench, FeatureList, HowItWorks } from './sections';
+import { Why } from './why';
+import { Moments } from './moments';
+import { Bench, FeatureList } from './sections';
+import { Testimonials } from './testimonials';
 import { PricingPreview } from './pricing-preview';
 import { FaqSection } from './faq-section';
-import { SupportSection } from './support-section';
 import { FinaleCta } from './finale-cta';
 import { IslandBoundary } from '../ui/island-boundary';
 
 /**
- * The page below the hero, in reading order: who it is for, the three steps,
- * the bench where the same nota is counted, sent and stamped, what already
- * works, the price list, the questions, the form, and one last way in.
+ * The page below the hero, in reading order: who it is for, why it exists, when
+ * it is needed, the three steps you can try, what already works, what other
+ * owners say, the price list, the questions, and one last way in.
  *
- * Seven sections instead of ten, each on the same hairline rhythm, so the whole
- * sheet can be read in about half the scroll it used to take.
+ * Nine short sections instead of fourteen long ones, every one on the same
+ * hairline rhythm, so the whole sheet can be read in about half the scroll it
+ * used to take.
  *
  * This island mounts with `client:visible` (see `index.astro`), so its chunk is
  * only fetched as the reader scrolls toward it.
@@ -24,17 +27,19 @@ export function LandingRest() {
       <MotionConfig reducedMotion="user">
         <Audience />
 
-        <HowItWorks />
+        <Why />
+
+        <Moments />
 
         <Bench />
 
         <FeatureList />
 
+        <Testimonials />
+
         <PricingPreview />
 
         <FaqSection />
-
-        <SupportSection />
 
         <FinaleCta />
       </MotionConfig>

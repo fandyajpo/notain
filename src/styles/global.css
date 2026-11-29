@@ -39,6 +39,17 @@
   --color-paper: #fdfcf9;
   --color-ink: #1a1a17;
 
+  /*
+   * The public pages' own world (ADR 0010). The marketing page is a white
+   * shopfront: the hero and the closing call to action stand on one deep blue
+   * field, the nota is the only warm paper on it, and one marker yellow marks
+   * the price and the action that stand on that field. The app never reads
+   * these three tokens.
+   */
+  --color-mkt-field: #1d4ed8;
+  --color-mkt-signal: #ffe066;
+  --color-mkt-wash: #f2f4f9;
+
   /* Brand accent (mascot blue). Primary actions and meaningful emphasis only. */
   --color-accent: #2563eb;
   --color-accent-foreground: #ffffff;
@@ -203,6 +214,27 @@
   font-family: var(--font-till);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
+}
+
+/**
+ * The ruled pad under the blue field: two hairlines 32px apart, the way a
+ * bookkeeping pad is ruled. It comes from the subject's own paper rather than
+ * from a decorative gradient, and it is drawn in the field's white ink.
+ */
+@utility mkt-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/** A highlighter stroke behind a price: marker ink, not a coloured word. */
+@utility mkt-marker {
+  background-image: linear-gradient(transparent 62%, var(--color-mkt-signal) 62%);
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.1em;
 }
 
 @layer base {  /*

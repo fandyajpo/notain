@@ -16,10 +16,10 @@ type Props = {
 /**
  * Everything the first viewport needs: the scroll-progress bar, the sticky
  * header, and the hero. Hydrates immediately (`client:load`) because the
- * header's scrolled state and the progress bar react from the first frame.
+ * progress bar tracks the scroll from the first frame.
  *
- * The page-wide dot texture stays in `index.astro`, since it is pure HTML and
- * belongs to the wrapper both islands share.
+ * The hero brings its own full-bleed field, so this island no longer wraps it in
+ * a centred column: the blue block runs edge to edge under the header.
  */
 export function LandingTop({ children }: Props) {
   const { scrollYProgress } = useScroll();
@@ -32,20 +32,13 @@ export function LandingTop({ children }: Props) {
         <motion.div
           aria-hidden="true"
           style={{ scaleX: progress }}
-          className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent will-change-transform"
+          className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-mkt-signal will-change-transform"
         />
 
         <SiteHeader />
 
         <main id="konten" tabIndex={-1}>
-          <section className="mx-auto w-full max-w-5xl px-5 sm:px-8">
-            <Hero
-              ctaHref="/register"
-              ctaLabel="Buat nota gratis"
-              secondaryHref="#fitur"
-              secondaryLabel="Lihat fiturnya"
-            />
-          </section>
+          <Hero ctaHref="/register" ctaLabel="Buat nota gratis" />
 
           {children}
         </main>

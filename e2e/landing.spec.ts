@@ -20,7 +20,7 @@ test('landing page renders and hydrates without errors', async ({ page }) => {
     timeout: 15_000,
   });
   await expect(
-    page.getByRole('heading', { name: 'Buat nota lebih rapi. Biar urusan usaha lebih mudah.' }),
+    page.getByRole('heading', { name: 'Buat nota, hitung total, kirim dari HP.' }),
   ).toBeVisible();
   await expect(page.locator('[data-rich-output]').first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Buat nota gratis' }).first()).toBeVisible();

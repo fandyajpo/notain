@@ -1,65 +1,34 @@
 import { motion, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
-import { CheckCheck, FileText, MessageCircle } from 'lucide-react';
+import { Check, FileText, MessageCircle } from 'lucide-react';
 import { formatRupiah } from '../../../core/shared/money';
-import { MARKETING_BOX, MARKETING_H2, MARKETING_SECTION } from '../../../lib/ui/classes';
+import { MARKETING_BOX, MARKETING_SECTION } from '../../../lib/ui/classes';
+import { SectionHead } from './section-head';
 
 /**
- * The landing sections below the hero.
+ * The bench: three steps and the nota they produce.
  *
- * The three demos are one section here, not three: they are the same nota at
- * three moments (count it, send it, stamp it), so one frame tells the story and
- * the page stays short. Nothing fades in on scroll — the hero owns the page's
- * one authored moment, and every other movement answers a tap.
+ * The three demos are one section, not three: they are the same nota at three
+ * moments (count it, send it, stamp it), so one frame tells the story and the
+ * page stays short. Nothing fades in on scroll — the hero owns the page's one
+ * entrance, and every other movement here answers a tap.
  */
 
-function Head({ title, description }: { title: string; description: string }) {
-  return (
-    <div className="max-w-lg">
-      <h2 className={MARKETING_H2}>{title}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
-    </div>
-  );
-}
-
+/** A real sequence, so the numbers say the order rather than decorate it. */
 const STEPS = [
   {
-    title: 'Pilih pelanggan dan barang',
-    body: 'Dari daftar yang sudah tersimpan, atau ketik sekali lalu simpan.',
+    title: 'Simpan pelanggan dan barang',
+    body: 'Sekali saja. Nota berikutnya tinggal pilih dari daftar, tanpa mengetik ulang.',
   },
   {
-    title: 'Total dihitung sendiri',
-    body: 'Diskon, pajak, dan pembulatan ikut berubah saat angkanya berubah.',
+    title: 'Susun dan hitung',
+    body: 'Jumlah, diskon, pajak, dan catatan. Totalnya berubah saat angkanya berubah.',
   },
   {
-    title: 'Simpan PDF, kirim WhatsApp',
-    body: 'Pesan sudah terisi nomor dan totalnya. Lampirkan PDF, lalu kirim.',
+    title: 'Simpan PDF, kirim, tandai',
+    body: 'Berkas A4 dari dialog cetak, pesan WhatsApp sudah terisi, status dicatat di nota.',
   },
 ] as const;
-
-/** `#cara-kerja`: three steps on three rules. */
-export function HowItWorks() {
-  return (
-    <section id="cara-kerja" className={MARKETING_SECTION}>
-      <div className={MARKETING_BOX}>
-        <Head
-          title="Tiga langkah, satu nota."
-          description="Tidak ada pengaturan awal yang rumit: buat nota, simpan PDF, lalu catat pembayarannya."
-        />
-
-        <ol className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-3">
-          {STEPS.map((step, index) => (
-            <li key={step.title} className="border-t border-ink/70 pt-3">
-              <p className="text-xs font-medium text-muted">Langkah {index + 1}</p>
-              <h3 className="mt-1.5 text-base font-semibold">{step.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
 
 type Totals = { subtotal: number; discount: number; tax: number; total: number };
 
@@ -128,7 +97,7 @@ const ROWS = [
 ] as const;
 
 const STEPPER =
-  'inline-flex h-11 w-11 items-center justify-center rounded-item border border-rule text-sm transition-colors hover:border-ink/30 hover:bg-background focus-ring';
+  'inline-flex h-11 w-11 items-center justify-center rounded-item border border-rule text-sm transition-colors hover:border-ink/30 hover:bg-mkt-wash focus-ring';
 
 /** The calculator, not a screenshot of one: the steppers change the total. */
 function CalculatorPanel() {
@@ -158,7 +127,7 @@ function CalculatorPanel() {
   return (
     <div>
       <p className="flex items-baseline justify-between gap-3 border-b border-rule pb-2">
-        <span className="text-sm font-medium">Nota contoh</span>
+        <span className="text-sm font-semibold">Nota contoh</span>
         <span className="till-figure text-xs text-muted">INV-2026-001</span>
       </p>
 
@@ -230,7 +199,7 @@ function CalculatorPanel() {
         </div>
         <div className="flex items-baseline justify-between border-t border-rule pt-2">
           <dt className="font-medium">Total</dt>
-          <dd className="till-figure text-base font-semibold text-accent">
+          <dd className="till-figure text-base font-semibold text-mkt-field">
             {formatRupiah(shown.total)}
           </dd>
         </div>
@@ -279,7 +248,7 @@ function SendPanel() {
 
   return (
     <div ref={ref}>
-      <p className="flex items-center gap-2 border-b border-rule pb-2.5 text-sm font-medium">
+      <p className="flex items-center gap-2 border-b border-rule pb-2.5 text-sm font-semibold">
         <span className="flex size-7 items-center justify-center rounded-full bg-accent-soft text-accent">
           <MessageCircle size={14} aria-hidden="true" />
         </span>
@@ -287,9 +256,9 @@ function SendPanel() {
         <span className="ml-auto text-xs font-normal text-muted">online</span>
       </p>
 
-      <p className="mt-3 rounded-item bg-background p-3 text-sm leading-relaxed">
+      <p className="mt-3 rounded-item bg-mkt-wash p-3 text-sm leading-relaxed">
         {text}
-        {!done && <span aria-hidden="true" className="ml-0.5 inline-block w-1.5 bg-accent" />}
+        {!done && <span aria-hidden="true" className="ml-0.5 inline-block w-1.5 bg-mkt-field" />}
       </p>
 
       {/* Always in the layout, only invisible until the message is done: a chip
@@ -301,13 +270,13 @@ function SendPanel() {
         aria-hidden={!done}
         className="mt-3 flex items-center gap-2 rounded-item border border-rule px-3 py-2 text-sm"
       >
-        <FileText size={15} aria-hidden="true" className="text-accent" />
+        <FileText size={15} aria-hidden="true" className="text-mkt-field" />
         INV-2026-001.pdf
         <span className="till-figure ml-auto text-xs text-muted">A4, 1 halaman</span>
       </motion.div>
 
       <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
-        <CheckCheck size={13} aria-hidden="true" className="text-accent" />
+        <Check size={13} aria-hidden="true" className="text-mkt-field" />
         Tanpa API WhatsApp: pesan dibuka di aplikasi WhatsApp kamu.
       </p>
     </div>
@@ -323,7 +292,7 @@ const STATUS_COPY: Record<StatusFlow, { label: string; hint: string; stamp: stri
   void: { label: 'Batal', hint: 'Nota dibatalkan, tidak ditagih lagi.', stamp: 'Batal' },
 };
 
-/** `#kenapa`: the status stamp you set on a nota, switched by a tap. */
+/** `#lunas`: the status stamp you set on a nota, switched by a tap. */
 function StatusPanel() {
   const [status, setStatus] = useState<StatusFlow>('sent');
   const copy = STATUS_COPY[status];
@@ -332,11 +301,7 @@ function StatusPanel() {
     <div>
       {/* `aria-pressed` buttons, not a second tablist: these pick a value inside
           the bench, they do not switch the bench itself. */}
-      <div
-        role="group"
-        aria-label="Status nota"
-        className="flex items-center gap-1 border-b border-rule pb-2.5"
-      >
+      <div role="group" aria-label="Status nota" className="flex items-center gap-1 border-b border-rule pb-1">
         {STATUS_FLOW.map((value) => {
           const active = value === status;
           return (
@@ -345,8 +310,8 @@ function StatusPanel() {
               type="button"
               aria-pressed={active}
               onClick={() => setStatus(value)}
-              className={`rounded-item px-2.5 py-2 text-sm font-medium transition-colors focus-ring ${
-                active ? 'bg-ink text-paper' : 'text-muted hover:bg-background hover:text-ink'
+              className={`flex-1 rounded-item py-3 text-sm font-medium transition-colors focus-ring ${
+                active ? 'bg-ink text-white' : 'text-muted hover:bg-mkt-wash hover:text-ink'
               }`}
             >
               {STATUS_COPY[value].label}
@@ -362,10 +327,10 @@ function StatusPanel() {
         <motion.span
           key={status}
           aria-hidden="true"
-          initial={{ scale: 1.3, opacity: 0, rotate: -7 }}
-          animate={{ scale: 1, opacity: 0.9, rotate: -7 }}
+          initial={{ scale: 1.3, opacity: 0, rotate: -14 }}
+          animate={{ scale: 1, opacity: 0.9, rotate: -8 }}
           transition={{ type: 'spring', stiffness: 340, damping: 20 }}
-          className="receipt-stamp absolute right-3 top-2.5 text-accent"
+          className="receipt-stamp absolute right-3 top-2.5 text-danger"
         >
           {copy.stamp}
         </motion.span>
@@ -376,7 +341,7 @@ function StatusPanel() {
   );
 }
 
-const BENCH_IDS = ['hitung', 'kirim', 'kenapa'] as const;
+const BENCH_IDS = ['hitung', 'kirim', 'lunas'] as const;
 
 type BenchTab = (typeof BENCH_IDS)[number];
 
@@ -387,11 +352,11 @@ function isBenchTab(value: string): value is BenchTab {
 /**
  * One tab of the bench.
  *
- * The ids are written out at the call site — `<BenchTabButton id="kirim" />` —
- * rather than mapped from a list, because the footers link to `#kirim` and
- * `#kenapa` and `tests/landing-anchors.test.ts` reads this source for those
- * ids. `scroll-mt-24` keeps the tab clear of the sticky header when a footer
- * link lands on it.
+ * The ids are written at the call site — `<BenchTabButton id="kirim" />` —
+ * rather than mapped from a list, because the footer links to `#kirim` and
+ * `tests/landing-anchors.test.ts` reads this source for those ids.
+ * `scroll-mt-24` keeps the tab clear of the sticky header when a footer link
+ * lands on it.
  */
 function BenchTabButton({
   id,
@@ -420,7 +385,7 @@ function BenchTabButton({
       {active && (
         <motion.span
           layoutId="bench-tab"
-          className="absolute inset-x-2 -bottom-px h-0.5 bg-accent"
+          className="absolute inset-x-2 -bottom-px h-0.5 bg-mkt-field"
           transition={{ type: 'spring', stiffness: 420, damping: 34 }}
         />
       )}
@@ -429,9 +394,9 @@ function BenchTabButton({
 }
 
 /**
- * The bench: one nota, three moments. The tabs carry the ids the footer links
- * to (`#kirim`, `#kenapa`), so a jump from the footer scrolls here *and* opens
- * the panel that link names.
+ * The bench: three steps, then one nota at three moments. The tabs carry the
+ * ids the footer links to, so a jump scrolls here *and* opens the panel that
+ * link names.
  */
 export function Bench() {
   const [tab, setTab] = useState<BenchTab>('hitung');
@@ -447,13 +412,27 @@ export function Bench() {
   }, []);
 
   return (
-    <section className={MARKETING_SECTION}>
+    <section id="cara-kerja" className={MARKETING_SECTION}>
       <div className={MARKETING_BOX}>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <Head
-            title="Satu nota, dari hitung sampai status."
-            description="Bukan rekaman layar: ketiga bagian ini bekerja saat kamu menekannya."
-          />
+        <SectionHead
+          title="Tiga langkah, lalu coba sendiri."
+          description="Bagian bawah ini benar-benar bekerja: angkanya berubah saat kamu menekannya."
+        />
+
+        <ol className="mt-6 grid gap-px bg-border sm:grid-cols-3">
+          {STEPS.map((step, index) => (
+            <li key={step.title} className="bg-white p-5">
+              <span className="till-figure text-xs font-semibold text-mkt-field">
+                {index + 1}
+              </span>
+              <h3 className="mt-2 text-base font-semibold">{step.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <h3 className="text-base font-semibold">Coba: satu nota, tiga momen.</h3>
 
           <div role="tablist" aria-label="Bagian nota" className="flex items-center gap-1">
             <BenchTabButton
@@ -469,26 +448,25 @@ export function Bench() {
               onSelect={() => setTab('kirim')}
             />
             <BenchTabButton
-              id="kenapa"
-              label="Status"
-              active={tab === 'kenapa'}
-              onSelect={() => setTab('kenapa')}
+              id="lunas"
+              label="Lunas"
+              active={tab === 'lunas'}
+              onSelect={() => setTab('lunas')}
             />
           </div>
         </div>
 
-        {/* One panel at a time, each at its own height: the card shrinks to the
-            nota it is showing, instead of reserving room for the tallest one and
-            leaving half of it blank under the short ones. */}
+        {/* One panel at a time, each at its own height: the sheet shrinks to the
+            nota it is showing instead of reserving room for the tallest one. */}
         <div
           role="tabpanel"
           id={`panel-${tab}`}
           aria-labelledby={tab}
-          className="mt-4 rounded-card border border-rule bg-card p-4 sm:p-5"
+          className="receipt-sheet mt-4 rounded-card px-4 py-4 sm:px-5"
         >
           {tab === 'hitung' && <CalculatorPanel />}
           {tab === 'kirim' && <SendPanel />}
-          {tab === 'kenapa' && <StatusPanel />}
+          {tab === 'lunas' && <StatusPanel />}
         </div>
       </div>
     </section>
@@ -504,20 +482,26 @@ const FEATURES = [
   'Template nota dengan logo usahamu',
 ] as const;
 
-/** `#fitur`: the list, as rows on a rule — no cards, no icons-in-boxes grid. */
+/** `#fitur`: the list, as cells on a rule — no cards, no icons-in-boxes grid. */
 export function FeatureList() {
   return (
     <section id="fitur" className={MARKETING_SECTION}>
       <div className={MARKETING_BOX}>
-        <Head
+        <SectionHead
           title="Yang benar-benar sudah jalan."
           description="Bukan rencana rilis: setiap baris di bawah ini ada di aplikasi hari ini."
         />
 
-        <ul className="mt-5 grid border-t border-rule sm:grid-cols-2 sm:gap-x-10">
+        <ul className="mt-7 grid gap-px bg-border sm:grid-cols-2">
           {FEATURES.map((feature) => (
-            <li key={feature} className="border-b border-rule py-2.5 text-sm">
-              {feature}
+            <li key={feature} className="flex items-start gap-2.5 bg-white p-4 text-sm">
+              <Check
+                size={16}
+                strokeWidth={2.5}
+                aria-hidden="true"
+                className="mt-0.5 shrink-0 text-mkt-field"
+              />
+              <span>{feature}</span>
             </li>
           ))}
         </ul>

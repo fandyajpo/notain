@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Menu, X } from 'lucide-react';
 import { EASE } from './reveal';
@@ -6,7 +6,8 @@ import { isActiveSiteLink, SITE_NAV_VISIBILITY, siteNavLinks } from '../../../li
 
 const NAV_LINK_BASE = 'relative px-2.5 py-2 text-sm transition-colors focus-ring';
 
-const MOBILE_LINK_BASE = 'block rounded-control px-3 py-2.5 text-base transition-colors focus-ring';
+/** 44px rows: every entry in the drawer is a primary touch target. */
+const MOBILE_LINK_BASE = 'block rounded-control px-3 py-3 text-base transition-colors focus-ring';
 
 /** Header link whose underline wipes in from the left on hover. */
 function NavLink({
@@ -38,7 +39,7 @@ function NavLink({
       {children}
       <motion.span
         aria-hidden="true"
-        className="absolute inset-x-2.5 -bottom-0.5 h-px bg-ink"
+        className="absolute inset-x-2.5 -bottom-0.5 h-px bg-mkt-field"
         style={{ originX: 0 }}
         variants={{ rest: { scaleX: active ? 1 : 0 }, hover: { scaleX: 1 } }}
         transition={{ duration: 0.3, ease: EASE }}
@@ -63,16 +64,15 @@ type Props = {
 };
 
 /**
- * Sticky marketing header: transparent over the hero, then the page's own paper
- * once scrolled past 16px.
+ * Sticky marketing header: one white bar with a hairline under it, on every
+ * marketing page, whatever is behind it.
  *
- * The scrolled state is a motion value, not React state: no re-render per scroll
- * frame and no backdrop-blur, which would force the compositor to re-blur
- * everything under a sticky element while scrolling. The literal colours below
- * mirror `--color-paper` and `--color-rule`; motion cannot interpolate a `var()`.
+ * It used to fade its own background in as the page scrolled, which cost two
+ * motion values and a frame-by-frame colour interpolation to end up at the same
+ * white bar. A header that is always the same surface is also the honest one:
+ * the blue field below it is content, not chrome.
  */
 export function SiteHeader({ anchorPrefix = '' }: Props) {
-  const { scrollY } = useScroll();
   // Server snapshot is '' (no link active) so hydration matches the prerender;
   // the client snapshot lights the current page right after, and `astro:page-load`
   // keeps it right across soft navigations.
@@ -81,11 +81,6 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
     () => window.location.pathname,
     () => '',
   );
-
-  const scrolledRaw = useTransform(scrollY, (latest): number => (latest > 16 ? 1 : 0));
-  const scrolled = useSpring(scrolledRaw, { stiffness: 220, damping: 30 });
-  const headerBg = useTransform(scrolled, [0, 1], ['rgb(253 252 249 / 0)', 'rgb(253 252 249 / 1)']);
-  const headerRule = useTransform(scrolled, [0, 1], ['rgb(230 225 214 / 0)', 'rgb(230 225 214 / 1)']);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -127,20 +122,10 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
 
   return (
     <>
-      {/* `initial={false}`: the sticky header is part of the first paint, so it
-          must not wait for hydration to slide in. */}
-      <motion.header
-        initial={false}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: EASE }}
-        style={{ backgroundColor: headerBg, borderColor: headerRule }}
-        className="sticky top-0 z-40 border-b"
-      >
-        <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-5 sm:px-8">
-          <motion.a
+      <header className="sticky top-0 z-40 border-b border-border bg-white">
+        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
+          <a
             href="/"
-            whileHover={{ y: -1 }}
-            whileTap={{ y: 0, scale: 0.96 }}
             className="flex items-center gap-2 rounded-control font-semibold tracking-tight text-ink focus-ring"
           >
             <motion.img
@@ -153,7 +138,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
               transition={{ type: 'spring', stiffness: 380, damping: 16 }}
             />
             Notain
-          </motion.a>
+          </a>
 
           <nav className="hidden items-center gap-1 sm:flex sm:gap-1.5">
             {links.map((link) => (
@@ -172,7 +157,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
               whileHover={{ y: -1, scale: 1.03 }}
               whileTap={{ y: 0, scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-              className="ml-1.5 inline-flex h-9 items-center rounded-control bg-accent px-3 text-sm font-medium text-accent-foreground shadow-accent focus-ring"
+              className="ml-1.5 inline-flex h-10 items-center rounded-control bg-mkt-field px-3.5 text-sm font-medium text-white shadow-accent focus-ring"
             >
               Buat nota gratis
             </motion.a>
@@ -184,7 +169,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
           <a
             href="/register"
             onClick={() => setMenuOpen(false)}
-            className="ml-auto inline-flex h-10 items-center rounded-control bg-accent px-3 text-sm font-medium text-accent-foreground shadow-accent focus-ring sm:hidden"
+            className="ml-auto inline-flex h-10 items-center rounded-control bg-mkt-field px-3 text-sm font-medium text-white shadow-accent focus-ring sm:hidden"
           >
             Buat nota
           </a>
@@ -197,7 +182,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
-            className="-mr-2 ml-1 inline-flex size-11 items-center justify-center rounded-control transition-colors hover:bg-accent-soft focus-ring sm:hidden"
+            className="-mr-2 ml-1 inline-flex size-11 items-center justify-center rounded-control transition-colors hover:bg-mkt-wash focus-ring sm:hidden"
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
@@ -211,7 +196,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.28, ease: EASE }}
-              className="overflow-hidden border-t border-rule bg-paper sm:hidden"
+              className="overflow-hidden border-t border-border bg-white sm:hidden"
             >
               <div className="flex flex-col gap-0.5 px-4 py-3">
                 {links.map((link, index) => {
@@ -226,8 +211,8 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
                       className={[
                         MOBILE_LINK_BASE,
                         active
-                          ? 'bg-accent-soft font-medium text-accent'
-                          : 'text-ink hover:bg-accent-soft',
+                          ? 'bg-accent-soft font-medium text-mkt-field'
+                          : 'text-ink hover:bg-mkt-wash',
                       ].join(' ')}
                     >
                       {link.label}
@@ -238,12 +223,12 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.header>
+      </header>
 
       {/* Veil behind the drawer: it marks the header as the clear surface and
           doubles as the click-outside target. An ink wash, not a blur — glass
-          over a page of paper is decoration, and blurring what is under a sticky
-          element is the most expensive frame in the scroll. */}
+          over a page is decoration, and blurring what is under a sticky element
+          is the most expensive frame in the scroll. */}
       <AnimatePresence initial={false}>
         {menuOpen && (
           <motion.div
