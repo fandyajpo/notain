@@ -104,7 +104,7 @@ export function PricingPreview() {
                   ) : (
                     <a
                       href={cta.href}
-                      className={`inline-flex h-10 w-full items-center justify-center rounded-control px-4 text-sm font-medium transition-colors focus-ring ${
+                      className={`inline-flex h-11 w-full items-center justify-center rounded-control px-4 text-sm font-medium transition-colors focus-ring ${
                         primary
                           ? 'bg-mkt-field text-white hover:bg-mkt-field/90'
                           : 'border border-border hover:border-ink/30'

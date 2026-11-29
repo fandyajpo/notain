@@ -52,7 +52,7 @@ function PreviewStage() {
               role="tab"
               aria-selected={active}
               onClick={() => setTemplateId(item.id)}
-              className={`relative px-2.5 py-2.5 text-sm font-medium transition-colors focus-ring ${
+              className={`relative px-2.5 py-3 text-sm font-medium transition-colors focus-ring ${
                 active ? 'text-white' : 'text-white/80 hover:text-white'
               }`}
             >
@@ -74,14 +74,12 @@ function PreviewStage() {
           tall with the text floating in the middle of it; the frame shows the
           top of the sheet at a readable width instead. */}
       <div className="relative mt-6">
-        <div className="relative h-[23rem] overflow-hidden sm:h-[26rem]">
+        <div className="relative h-[21rem] overflow-hidden sm:h-[24rem]">
           <motion.div style={reduced ? undefined : { rotate: lean }} className="relative">
-            <motion.div
-              initial={{ clipPath: 'inset(0 0 100% 0)' }}
-              whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.9, ease: EASE }}
-            >
+            {/* A CSS animation, not a motion component: it starts on the first
+                paint, so the sheet is on the page even before the island
+                hydrates. Reduced motion collapses it to its end state. */}
+            <div className="animate-receipt-print">
               <TiltCard max={5}>
                 <div className="receipt-sheet rounded-[1rem] p-1.5 shadow-[0_28px_64px_-28px_rgba(6,15,60,0.7)]">
                   <InvoicePreview
@@ -93,12 +91,15 @@ function PreviewStage() {
                   />
                 </div>
               </TiltCard>
-            </motion.div>
+            </div>
           </motion.div>
 
+          {/* The lower half of this fade is solid field colour, so the last rows
+              of the sheet disappear completely instead of a phone number being
+              sliced in half by the cut. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-mkt-field to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-mkt-field via-mkt-field to-transparent"
           />
           <div
             aria-hidden="true"

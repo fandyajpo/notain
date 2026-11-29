@@ -169,7 +169,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
           <a
             href="/register"
             onClick={() => setMenuOpen(false)}
-            className="ml-auto inline-flex h-10 items-center rounded-control bg-mkt-field px-3 text-sm font-medium text-white shadow-accent focus-ring sm:hidden"
+            className="ml-auto inline-flex h-11 items-center rounded-control bg-mkt-field px-3 text-sm font-medium text-white shadow-accent focus-ring sm:hidden"
           >
             Buat nota
           </a>

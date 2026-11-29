@@ -390,7 +390,7 @@ function BenchTabButton({
       aria-selected={active}
       aria-controls={`panel-${id}`}
       onClick={onSelect}
-      className={`relative scroll-mt-24 px-3 py-2.5 text-sm font-medium transition-colors focus-ring ${
+      className={`relative scroll-mt-24 px-3 py-3 text-sm font-medium transition-colors focus-ring ${
         active ? 'text-ink' : 'text-muted hover:text-ink'
       }`}
     >
