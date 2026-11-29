@@ -424,9 +424,9 @@ export function Bench() {
           description="Angkanya beneran berubah."
         />
 
-        <ol className="mt-6 grid gap-x-10 sm:grid-cols-3">
+        <ol className="mt-10 grid gap-x-12 sm:grid-cols-3">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="pt-4">
+            <li key={step.title} className="pt-5">
               {/* Each rule is drawn across its column, one after another, then
                   the number pops: the page prints the sequence. */}
               <motion.span
@@ -457,7 +457,7 @@ export function Bench() {
           ))}
         </ol>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
           <h3 className="text-base font-semibold">Coba sendiri: satu nota.</h3>
 
           <div role="tablist" aria-label="Bagian nota" className="flex items-center gap-1">
@@ -488,7 +488,7 @@ export function Bench() {
           role="tabpanel"
           id={`panel-${tab}`}
           aria-labelledby={tab}
-          className="receipt-sheet mt-4 min-h-[17rem] rounded-card px-4 py-4 sm:px-5"
+          className="receipt-sheet mt-6 min-h-[19rem] rounded-card p-6"
         >
           {tab === 'hitung' && <CalculatorPanel />}
           {tab === 'kirim' && <SendPanel />}
@@ -515,11 +515,11 @@ export function FeatureList() {
       <div className={MARKETING_BOX}>
         <SectionHead title="Fitur yang udah jalan." description="Semua ada di app hari ini." />
 
-        <ul className="mt-6 flex flex-wrap gap-2">
+        <ul className="mt-10 flex flex-wrap gap-2.5">
           {FEATURES.map((feature) => (
             <li
               key={feature}
-              className="flex items-center gap-1.5 rounded-pill border border-border px-3.5 py-2 text-sm transition-colors hover:border-mkt-field hover:text-mkt-field"
+              className="flex items-center gap-1.5 rounded-pill border border-border px-4 py-2.5 text-sm transition-colors hover:border-mkt-field hover:text-mkt-field"
             >
               <Check
                 size={14}

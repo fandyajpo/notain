@@ -17,8 +17,8 @@ type Props = {
  */
 export function SectionHead({ title, description, action }: Props) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
-      <div className="max-w-lg">
+    <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-12">
+      <div className="max-w-xl">
         <h2 className={MARKETING_H2}>{title}</h2>
         <p className={MARKETING_LEAD}>{description}</p>
       </div>

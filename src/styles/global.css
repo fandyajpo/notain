@@ -126,6 +126,16 @@
   --shadow-accent: 0 8px 24px -10px rgb(37 99 235 / 0.5);
 
   /*
+   * The button's lift: a hairline of contact plus a soft highlight along its top
+   * edge, the way a raised control reads under a studio light. One value for
+   * every button on the public pages, so a secondary and a primary sit on the
+   * same plane at rest.
+   */
+  --shadow-button:
+    0 1px 2px 0 rgb(16 24 40 / 0.06), 0 1px 3px 0 rgb(16 24 40 / 0.08),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.16);
+
+  /*
    * Layering. Tailwind's built-in scale (z-10 … z-50) covers page chrome; these
    * two are the only values above it, so nothing has to invent z-[100].
    * `portal` = anything portalled into <body> (menus, selects, toasts).

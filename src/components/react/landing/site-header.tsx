@@ -157,7 +157,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
               whileHover={{ y: -1, scale: 1.03 }}
               whileTap={{ y: 0, scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-              className="ml-1.5 inline-flex h-10 items-center rounded-control bg-mkt-field px-3.5 text-sm font-medium text-white shadow-accent focus-ring"
+              className="button-interaction ml-1.5 inline-flex h-11 items-center rounded-control bg-mkt-field px-4 text-sm font-medium text-white shadow-button focus-ring"
             >
               Gas bikin nota
             </motion.a>
@@ -169,7 +169,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
           <a
             href="/register"
             onClick={() => setMenuOpen(false)}
-            className="ml-auto inline-flex h-11 items-center rounded-control bg-mkt-field px-3 text-sm font-medium text-white shadow-accent focus-ring sm:hidden"
+            className="button-interaction ml-auto inline-flex h-11 items-center rounded-control bg-mkt-field px-4 text-sm font-medium text-white shadow-button focus-ring sm:hidden"
           >
             Gas nota
           </a>

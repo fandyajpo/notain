@@ -108,7 +108,7 @@ export function FaqSection() {
                   type="button"
                   aria-expanded={open}
                   onClick={() => setOpenIndex(open ? null : index)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-3 text-left text-sm font-medium focus-ring"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-sm font-medium focus-ring"
                 >
                   {question}
                   <ChevronDown

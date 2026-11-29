@@ -8,6 +8,7 @@ import { BUILTIN_TEMPLATES } from '../../../core/template/builtins';
 import { resolveTemplate } from '../../../core/template/resolve';
 import { EASE, SplitWords } from './reveal';
 import { MagneticButton, TiltCard } from './interactive';
+import { BUTTON_ON_FIELD_QUIET } from '../../../lib/ui/classes';
 
 /** One tab per built-in template, so the landing can never disagree with the picker. */
 const TEMPLATES = BUILTIN_TEMPLATES.map((template) => ({
@@ -94,7 +95,7 @@ function PreviewStage() {
           so the ticket is on the page even before the island hydrates. */}
       <div className="animate-receipt-print mt-5">
         <TiltCard max={4}>
-          <div className="receipt-sheet rounded-[1rem] px-5 py-4 shadow-[0_28px_64px_-28px_rgba(6,15,60,0.7)]">
+          <div className="receipt-sheet rounded-card p-6 shadow-modal">
             <div className="flex items-start justify-between gap-3 border-b border-rule pb-3">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span
@@ -188,7 +189,7 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative bg-mkt-field mkt-grid text-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-10 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center lg:gap-16 lg:pb-12 lg:pt-14">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 pb-14 pt-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center lg:gap-20 lg:pb-20 lg:pt-20">
           <div>
             <h1 className="text-balance text-[clamp(2.1rem,5.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.04em]">
               <SplitWords text="Bikin nota, hitung auto," className="block" delay={0.05} immediate />
@@ -199,7 +200,7 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
               initial={false}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
-              className="mt-4 max-w-md text-[0.975rem] leading-relaxed text-white/90"
+              className="mt-5 max-w-md text-base leading-relaxed text-white/90"
             >
               Nota, total, PDF, WhatsApp. Semua beres dari HP, tanpa install.
             </motion.p>
@@ -208,11 +209,11 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
               initial={false}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
-              className="mt-7 flex flex-wrap items-center gap-3"
+              className="mt-8 flex flex-wrap items-center gap-3"
             >
               <MagneticButton
                 href={ctaHref}
-                className="group inline-flex h-12 items-center gap-2 rounded-control bg-mkt-signal px-5 text-sm font-semibold text-ink transition-colors hover:bg-mkt-signal/90 focus-ring"
+                className="button-interaction group inline-flex h-11 items-center gap-2 rounded-control bg-mkt-signal px-5 text-sm font-semibold text-ink shadow-button transition-colors hover:bg-mkt-signal/90 focus-ring"
               >
                 {ctaLabel}
                 <ArrowRight
@@ -222,15 +223,12 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
                 />
               </MagneticButton>
 
-              <a
-                href="#contoh"
-                className="inline-flex h-12 items-center rounded-control border border-white/35 px-4 text-sm font-medium text-white transition-colors hover:border-white/70 focus-ring"
-              >
+              <a href="#contoh" className={BUTTON_ON_FIELD_QUIET}>
                 Intip contohnya
               </a>
             </motion.div>
 
-            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/80">
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/80">
               {PROOF.map((fact) => (
                 <li key={fact} className="flex items-center gap-1.5">
                   <Check size={13} aria-hidden="true" className="shrink-0 text-mkt-signal" />

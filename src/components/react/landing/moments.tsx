@@ -44,11 +44,11 @@ export function Moments() {
           description="Empat momen yang paling sering kejadian."
         />
 
-        <div className="mt-7 grid gap-x-12 sm:grid-cols-2">
+        <div className="mt-10 grid gap-x-16 sm:grid-cols-2">
           {MOMENTS.map((moment) => (
             <article
               key={moment.when}
-              className="group border-t border-border py-5 transition-colors hover:bg-mkt-wash"
+              className="group border-t border-border py-6 transition-colors hover:bg-mkt-wash"
             >
               <motion.span
                 aria-hidden="true"

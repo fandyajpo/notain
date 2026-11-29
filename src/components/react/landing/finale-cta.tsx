@@ -43,7 +43,7 @@ export function FinaleCta() {
           <div className="flex flex-wrap items-center gap-3">
             <MagneticButton
               href="/register"
-              className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-control bg-mkt-signal px-5 text-sm font-semibold text-ink transition-colors hover:bg-mkt-signal/90 focus-ring"
+              className="button-interaction group inline-flex h-11 shrink-0 items-center gap-2 rounded-control bg-mkt-signal px-5 text-sm font-semibold text-ink shadow-button transition-colors hover:bg-mkt-signal/90 focus-ring"
             >
               Gas sekarang
               <ArrowRight
@@ -55,7 +55,7 @@ export function FinaleCta() {
 
             <a
               href="/pricing"
-              className="inline-flex h-12 items-center rounded-control border border-white/35 px-4 text-sm font-medium text-white transition-colors hover:border-white/70 focus-ring"
+              className="button-interaction inline-flex h-11 items-center rounded-control border border-white/35 px-5 text-sm font-medium text-white transition-colors hover:border-white/70 hover:bg-white/10 focus-ring"
             >
               Cek harga
             </a>

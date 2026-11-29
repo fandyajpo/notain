@@ -145,22 +145,43 @@ export function noticeClass(variant: 'danger' | 'accent' | 'success' | 'warning'
 export const PAGE_GAP = 'flex flex-col gap-6';
 
 /**
- * The public marketing pages' rhythm.
+ * The public marketing pages' rhythm: one vertical scale for the whole site.
  *
- * The page is one document: a hairline separates two sections and one inner box
- * holds all of them, so their padding and their rules cannot drift apart. The
- * rule is the neutral `border`, not the warm `rule` a sheet of paper is drawn
- * with — the page is the screen, and the nota is the only paper on it.
+ * A section is 96px of air above and below from `sm` up (64px on a phone), the
+ * content sits in one 1152px box with 32px gutters, and the gap from a heading
+ * to what it introduces is always the same `mt-10`. Before this every section
+ * retyped its own padding and the page read as eleven different documents.
  */
 export const MARKETING_SECTION = 'scroll-mt-20 border-t border-border';
-export const MARKETING_BOX = 'mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14';
+export const MARKETING_BOX = 'mx-auto w-full max-w-6xl px-6 py-16 sm:px-8 sm:py-24';
 
 /** Section heading of the public site: one size for the whole page. */
 export const MARKETING_H2 =
-  'text-balance text-[clamp(1.5rem,2.8vw,2rem)] font-semibold leading-[1.1] tracking-[-0.035em]';
+  'text-balance text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.03em]';
 
 /** The sentence that follows a heading: one width, one size, one ink. */
-export const MARKETING_LEAD = 'mt-2 max-w-md text-sm leading-relaxed text-muted';
+export const MARKETING_LEAD = 'mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-muted';
+
+/**
+ * The page's two real buttons: a filled primary and a quiet secondary.
+ *
+ * Both carry the same height, radius, 20px side padding and the one button
+ * shadow, so a pair reads as a pair and every press moves by the same 1px.
+ * The primary is the field's blue on white and white on the field; the caller
+ * swaps the two colours when it stands on the blue band.
+ */
+export const BUTTON_PRIMARY =
+  'button-interaction inline-flex h-11 items-center justify-center gap-2 rounded-control bg-mkt-field px-5 text-sm font-medium text-white shadow-button transition-colors hover:bg-mkt-field/90 focus-ring';
+
+export const BUTTON_SECONDARY =
+  'button-interaction inline-flex h-11 items-center justify-center gap-2 rounded-control border border-border bg-card px-5 text-sm font-medium text-ink shadow-button transition-colors hover:border-ink/20 focus-ring';
+
+/** The same pair on the blue field: a white button and a quiet outline. */
+export const BUTTON_ON_FIELD =
+  'button-interaction inline-flex h-11 items-center justify-center gap-2 rounded-control bg-white px-5 text-sm font-medium text-ink shadow-button transition-colors hover:bg-white/90 focus-ring';
+
+export const BUTTON_ON_FIELD_QUIET =
+  'button-interaction inline-flex h-11 items-center justify-center gap-2 rounded-control border border-white/35 px-5 text-sm font-medium text-white transition-colors hover:border-white/70 hover:bg-white/10 focus-ring';
 
 /**
  * Color treatments for sidebar/mobile nav links. SSR class lists and the

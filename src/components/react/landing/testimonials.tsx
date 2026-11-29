@@ -37,7 +37,7 @@ export function Testimonials() {
     <section
       id="testimoni"
       aria-labelledby="testimoni-title"
-      className="scroll-mt-20 overflow-hidden border-t border-border bg-white py-10 sm:py-14"
+      className="scroll-mt-20 overflow-hidden border-t border-border bg-white py-16 sm:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <h2 id="testimoni-title" className={MARKETING_H2}>
@@ -45,18 +45,18 @@ export function Testimonials() {
         </h2>
       </div>
 
-      <div className="mt-6 overflow-hidden">
-        <div className="flex w-max animate-mkt-marquee gap-4 hover:[animation-play-state:paused] [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+      <div className="mt-10 overflow-hidden">
+        <div className="flex w-max animate-mkt-marquee gap-5 hover:[animation-play-state:paused] [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
           {[0, 1].map((copy) => (
             <div
               key={copy}
               aria-hidden={copy === 1 ? 'true' : undefined}
-              className="flex gap-4"
+              className="flex gap-5"
             >
               {TESTIMONIALS.map((item) => (
                 <figure
                   key={`${copy}-${item.name}`}
-                  className="w-[19rem] shrink-0 rounded-card border border-border p-5"
+                  className="w-[20rem] shrink-0 rounded-card border border-border bg-card p-6 shadow-card"
                 >
                   <blockquote className="text-sm leading-relaxed">
                     “{item.quote}”

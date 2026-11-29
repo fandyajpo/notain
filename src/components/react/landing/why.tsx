@@ -36,10 +36,10 @@ export function Why() {
           description="Nota salah nama atau salah total? Auto ribet."
         />
 
-        <div className="mt-7 grid gap-8 sm:grid-cols-2 sm:gap-12">
+        <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-16">
           <div className="border-t border-border pt-4">
             <p className="text-sm font-semibold text-muted">Cara lama</p>
-            <ul className="mt-3 space-y-3">
+            <ul className="mt-4 space-y-4">
               {WITHOUT.map((item, index) => (
                 <li key={item} className="relative text-sm leading-relaxed text-muted">
                   {item}
@@ -58,7 +58,7 @@ export function Why() {
 
           <div className="border-t-2 border-mkt-field pt-4">
             <p className="text-sm font-semibold text-mkt-field">Dengan Notain</p>
-            <ul className="mt-3 space-y-3">
+            <ul className="mt-4 space-y-4">
               {WITH.map((item, index) => (
                 <motion.li
                   key={item}

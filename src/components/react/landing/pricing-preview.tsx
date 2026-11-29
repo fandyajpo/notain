@@ -62,8 +62,8 @@ export function PricingPreview() {
             return (
               <article
                 key={tier}
-                className={`flex flex-col rounded-card border p-5 ${
-                  primary ? 'border-mkt-field' : 'border-border'
+                className={`flex flex-col rounded-card border bg-card p-6 shadow-card ${
+                  primary ? 'border-mkt-field shadow-popover' : 'border-border'
                 }`}
               >
                 <div className="flex items-baseline justify-between gap-2">
@@ -104,10 +104,10 @@ export function PricingPreview() {
                   ) : (
                     <a
                       href={cta.href}
-                      className={`inline-flex h-11 w-full items-center justify-center rounded-control px-4 text-sm font-medium transition-colors focus-ring ${
+                      className={`button-interaction inline-flex h-11 w-full items-center justify-center rounded-control px-4 text-sm font-medium shadow-button transition-colors focus-ring ${
                         primary
                           ? 'bg-mkt-field text-white hover:bg-mkt-field/90'
-                          : 'border border-border hover:border-ink/30'
+                          : 'border border-border bg-card hover:border-ink/20'
                       }`}
                     >
                       {cta.label}
