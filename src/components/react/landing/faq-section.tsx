@@ -78,24 +78,28 @@ export function FaqSection() {
 
   return (
     <section id="faq" className={MARKETING_SECTION}>
-      <div
-        className={`${MARKETING_BOX} lg:grid lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-12`}
-      >
-        <div>
-          <h2 className={MARKETING_H2}>Masih ragu? Ini jawabannya.</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            Belum terjawab?{' '}
-            <a
-              href="/contact"
-              className="font-medium text-mkt-field underline underline-offset-2 focus-ring"
-            >
-              Kirim pertanyaan
-            </a>{' '}
-            lewat halaman kontak, kami balas lewat email dalam 1–2 hari kerja.
-          </p>
+      <div className={MARKETING_BOX}>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+          <div className="max-w-lg">
+            <h2 className={MARKETING_H2}>Masih ragu? Ini jawabannya.</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Belum terjawab?{' '}
+              <a
+                href="/contact"
+                className="font-medium text-mkt-field underline underline-offset-2 focus-ring"
+              >
+                Kirim pertanyaan
+              </a>{' '}
+              lewat halaman kontak, kami balas lewat email dalam 1–2 hari kerja.
+            </p>
+          </div>
+
+          <p className="shrink-0 text-xs text-muted">{FAQS.length} pertanyaan</p>
         </div>
 
-        <div className="mt-6 divide-y divide-border border-y border-border lg:mt-0">
+        {/* One column, not two: a narrow heading column beside ten rows left the
+            left third of the section empty from the first answer to the last. */}
+        <div className="mt-6 divide-y divide-border border-y border-border">
           {FAQS.map(({ question, answer }, index) => {
             const open = openIndex === index;
             return (
@@ -124,7 +128,9 @@ export function FaqSection() {
                       transition={{ duration: 0.28, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-4 pr-8 text-sm leading-relaxed text-muted">{answer}</p>
+                      <p className="max-w-prose pb-4 pr-8 text-sm leading-relaxed text-muted">
+                        {answer}
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>

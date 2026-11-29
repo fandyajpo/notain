@@ -32,7 +32,9 @@ const TESTIMONIALS = [
  * top edge, no card, no shadow.
  *
  * A snap rail on a phone (one quote per swipe) and three columns from `sm` up:
- * the same markup, so the section never renders twice.
+ * the same markup, so the section never renders twice. Each figure is a column
+ * whose quote takes the slack, so the three attributions sit on one line however
+ * long the quotes are.
  */
 export function Testimonials() {
   return (
@@ -47,9 +49,9 @@ export function Testimonials() {
           {TESTIMONIALS.map((item) => (
             <figure
               key={item.name}
-              className="min-w-[82%] shrink-0 snap-start border-t border-dashed border-rule pt-4 sm:min-w-0"
+              className="flex min-w-[82%] shrink-0 snap-start flex-col border-t border-dashed border-rule pt-4 sm:h-full sm:min-w-0"
             >
-              <blockquote className="text-[0.975rem] leading-relaxed">
+              <blockquote className="flex-1 text-[0.975rem] leading-relaxed">
                 “{item.quote}”
               </blockquote>
               <figcaption className="mt-3 text-sm">

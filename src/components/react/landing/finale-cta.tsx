@@ -1,5 +1,5 @@
 import { motion, MotionConfig } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { MagneticButton } from './interactive';
 import { SplitWords } from './reveal';
 
@@ -25,14 +25,22 @@ export function FinaleCta() {
           Gratis
         </motion.span>
 
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-7 px-5 py-12 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-16">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-5 py-12 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-16">
           <div className="max-w-lg">
             <h2 className="text-[clamp(1.7rem,3.6vw,2.5rem)] font-bold leading-[1.04] tracking-[-0.04em]">
               <SplitWords text="Buat nota pertamamu." />
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-white/90">
-              Gratis, tanpa kartu kredit. PDF A4 dan pesan WhatsApp sudah terisi.
+              Akunmu menyimpan pelanggan, katalog, nota, dan status pembayaran.
             </p>
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-white/80">
+              {['Gratis selamanya', 'Tanpa kartu kredit', 'PDF A4 siap cetak'].map((fact) => (
+                <li key={fact} className="flex items-center gap-1.5">
+                  <Check size={13} aria-hidden="true" className="shrink-0 text-mkt-signal" />
+                  {fact}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -57,7 +65,7 @@ export function FinaleCta() {
           </div>
         </div>
 
-        <div aria-hidden="true" className="mx-auto w-full max-w-5xl px-5 pb-5 sm:px-8">
+        <div aria-hidden="true" className="mx-auto w-full max-w-6xl px-5 pb-5 sm:px-8">
           <div className="h-0 border-t-2 border-dashed border-white/25" />
         </div>
       </section>

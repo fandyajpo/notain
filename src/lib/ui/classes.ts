@@ -153,7 +153,7 @@ export const PAGE_GAP = 'flex flex-col gap-6';
  * with — the page is the screen, and the nota is the only paper on it.
  */
 export const MARKETING_SECTION = 'scroll-mt-20 border-t border-border';
-export const MARKETING_BOX = 'mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-14';
+export const MARKETING_BOX = 'mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14';
 
 /** Section heading of the public site: one size for the whole page. */
 export const MARKETING_H2 =

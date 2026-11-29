@@ -134,16 +134,20 @@ function CalculatorPanel() {
       <ul className="divide-y divide-rule">
         {lines.map((line, index) => (
           <li key={line.name} className="py-2.5">
-            {/* Two lines per row: the name and its amount first, then the unit
-                price and the stepper. The amount sits in the same right column
-                as the totals, so Rp84.000 can be read off the rows. */}
-            <div className="flex items-baseline justify-between gap-3">
+            {/* Phone: the name and its amount on one line, then the unit price
+                and the 44px stepper beneath. From `sm` the same facts sit on one
+                line, so a 1100px-wide panel is not three rows with 700px of
+                emptiness in the middle of each. */}
+            <div className="flex items-baseline justify-between gap-3 sm:hidden">
               <span className="min-w-0 truncate text-sm font-medium">{line.name}</span>
               <span className="till-figure shrink-0 text-sm">{formatRupiah(line.subtotal)}</span>
             </div>
 
-            <div className="mt-1 flex items-center justify-between gap-3">
-              <span className="till-figure text-xs text-muted">
+            <div className="mt-1 flex items-center justify-between gap-3 sm:mt-0">
+              <span className="hidden min-w-0 flex-1 truncate text-sm font-medium sm:block">
+                {line.name}
+              </span>
+              <span className="till-figure text-xs text-muted sm:w-28 sm:shrink-0 sm:text-right">
                 {formatRupiah(line.price)} / item
               </span>
 
@@ -177,6 +181,9 @@ function CalculatorPanel() {
                 >
                   +
                 </button>
+              </span>
+              <span className="till-figure hidden shrink-0 text-right text-sm sm:block sm:w-24">
+                {formatRupiah(line.subtotal)}
               </span>
             </div>
           </li>
@@ -256,24 +263,30 @@ function SendPanel() {
         <span className="ml-auto text-xs font-normal text-muted">online</span>
       </p>
 
-      <p className="mt-3 rounded-item bg-mkt-wash p-3 text-sm leading-relaxed">
-        {text}
-        {!done && <span aria-hidden="true" className="ml-0.5 inline-block w-1.5 bg-mkt-field" />}
-      </p>
+      <div className="mt-3 sm:grid sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start sm:gap-4">
+        <p className="rounded-item bg-mkt-wash p-3 text-sm leading-relaxed">
+          {text}
+          {!done && <span aria-hidden="true" className="ml-0.5 inline-block w-1.5 bg-mkt-field" />}
+        </p>
 
-      {/* Always in the layout, only invisible until the message is done: a chip
-          that mounted at the end would shove the panel taller mid-sentence. */}
-      <motion.div
-        initial={false}
-        animate={done ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-        aria-hidden={!done}
-        className="mt-3 flex items-center gap-2 rounded-item border border-rule px-3 py-2 text-sm"
-      >
-        <FileText size={15} aria-hidden="true" className="text-mkt-field" />
-        INV-2026-001.pdf
-        <span className="till-figure ml-auto text-xs text-muted">A4, 1 halaman</span>
-      </motion.div>
+        {/* Always in the layout, only invisible until the message is done: a chip
+            that mounted at the end would shove the panel taller mid-sentence.
+            Beside the message from `sm`: under it, the right half of the panel
+            was empty and a 60px gap sat between the bubble and the footnote. */}
+        <motion.div
+          initial={false}
+          animate={done ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+          aria-hidden={!done}
+          className="mt-3 flex items-center gap-2 rounded-item border border-rule px-3 py-2 text-sm sm:mt-0 sm:flex-col sm:items-start sm:gap-1"
+        >
+          <FileText size={15} aria-hidden="true" className="text-mkt-field" />
+          INV-2026-001.pdf
+          <span className="till-figure ml-auto text-xs text-muted sm:ml-0 sm:mt-0.5">
+            A4, 1 halaman
+          </span>
+        </motion.div>
+      </div>
 
       <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
         <Check size={13} aria-hidden="true" className="text-mkt-field" />
@@ -310,7 +323,7 @@ function StatusPanel() {
               type="button"
               aria-pressed={active}
               onClick={() => setStatus(value)}
-              className={`flex-1 rounded-item py-3 text-sm font-medium transition-colors focus-ring ${
+              className={`rounded-item px-4 py-3 text-sm font-medium transition-colors focus-ring ${
                 active ? 'bg-ink text-white' : 'text-muted hover:bg-mkt-wash hover:text-ink'
               }`}
             >
@@ -419,9 +432,9 @@ export function Bench() {
           description="Bagian bawah ini benar-benar bekerja: angkanya berubah saat kamu menekannya."
         />
 
-        <ol className="mt-6 grid gap-px bg-border sm:grid-cols-3">
+        <ol className="mt-6 grid gap-x-10 sm:grid-cols-3">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="bg-white p-5">
+            <li key={step.title} className="border-t-2 border-ink/15 pt-4">
               <span className="till-figure text-xs font-semibold text-mkt-field">
                 {index + 1}
               </span>
@@ -462,7 +475,7 @@ export function Bench() {
           role="tabpanel"
           id={`panel-${tab}`}
           aria-labelledby={tab}
-          className="receipt-sheet mt-4 rounded-card px-4 py-4 sm:px-5"
+          className="receipt-sheet mt-4 min-h-[17rem] rounded-card px-4 py-4 sm:px-5"
         >
           {tab === 'hitung' && <CalculatorPanel />}
           {tab === 'kirim' && <SendPanel />}
@@ -492,9 +505,12 @@ export function FeatureList() {
           description="Bukan rencana rilis: setiap baris di bawah ini ada di aplikasi hari ini."
         />
 
-        <ul className="mt-7 grid gap-px bg-border sm:grid-cols-2">
+        <ul className="mt-7 grid gap-x-10 sm:grid-cols-2">
           {FEATURES.map((feature) => (
-            <li key={feature} className="flex items-start gap-2.5 bg-white p-4 text-sm">
+            <li
+              key={feature}
+              className="flex items-start gap-2.5 border-b border-border py-3 text-sm"
+            >
               <Check
                 size={16}
                 strokeWidth={2.5}

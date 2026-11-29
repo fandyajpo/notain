@@ -12,7 +12,7 @@ const GROUP = 'text-sm font-medium';
 export function SiteFooter({ anchorPrefix = '' }: Props) {
   return (
     <footer className="border-t border-rule">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-9 px-5 py-10 sm:px-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-9 px-5 py-10 sm:px-8">
         <div className="flex flex-col gap-9 sm:flex-row sm:justify-between sm:gap-12">
           <div className="max-w-xs">
             <a href="/" className="flex items-center gap-2 font-semibold tracking-tight text-ink">

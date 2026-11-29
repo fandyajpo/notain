@@ -69,28 +69,46 @@ function PreviewStage() {
         })}
       </div>
 
-      <motion.div style={reduced ? undefined : { rotate: lean }} className="relative mt-4">
-        <motion.div
-          initial={{ clipPath: 'inset(0 0 100% 0)' }}
-          whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, ease: EASE }}
-        >
-          <TiltCard max={5}>
-            <div className="receipt-sheet rounded-[1rem] p-1.5 shadow-[0_28px_64px_-28px_rgba(6,15,60,0.7)]">
-              <InvoicePreview
-                business={sample.business}
-                invoice={sample.draft}
-                template={resolveTemplate(templateId)}
-                className="shadow-none"
-              />
-            </div>
-          </TiltCard>
-        </motion.div>
+      {/* The roll feeds out of the frame and is torn at its lower edge. A full
+          nota in a 23rem column is ~1:2.6 tall, which left the field a screen
+          tall with the text floating in the middle of it; the frame shows the
+          top of the sheet at a readable width instead. */}
+      <div className="relative mt-6">
+        <div className="relative h-[23rem] overflow-hidden sm:h-[26rem]">
+          <motion.div style={reduced ? undefined : { rotate: lean }} className="relative">
+            <motion.div
+              initial={{ clipPath: 'inset(0 0 100% 0)' }}
+              whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.9, ease: EASE }}
+            >
+              <TiltCard max={5}>
+                <div className="receipt-sheet rounded-[1rem] p-1.5 shadow-[0_28px_64px_-28px_rgba(6,15,60,0.7)]">
+                  <InvoicePreview
+                    business={sample.business}
+                    invoice={sample.draft}
+                    template={resolveTemplate(templateId)}
+                    className="shadow-none"
+                    compact
+                  />
+                </div>
+              </TiltCard>
+            </motion.div>
+          </motion.div>
 
-        {/* The stamp sits outside the clip wrapper: a sheet printing over it
-            would slice the ink in half mid-word. Yellow, because on the field a
-            white chip reads as part of the page rather than as a stamp. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-mkt-field to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 border-t-2 border-dashed border-white/40"
+          />
+        </div>
+
+        {/* The stamp sits outside the frame: inside it, `overflow-hidden` would
+            cut the ink in half mid-word. Yellow, because on the field a white
+            chip reads as part of the page rather than as a stamp. */}
         <motion.span
           aria-hidden="true"
           initial={{ opacity: 0, scale: 1.5, rotate: -14 }}
@@ -101,7 +119,7 @@ function PreviewStage() {
         >
           {sample.business.name}
         </motion.span>
-      </motion.div>
+      </div>
 
       <p className="mt-3 text-right text-xs text-white/80">
         {TEMPLATES.length} template siap pakai, bisa diganti kapan saja.

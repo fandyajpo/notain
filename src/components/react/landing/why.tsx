@@ -23,7 +23,13 @@ const WITH = [
   'Riwayat nota bisa diekspor ke Excel atau CSV.',
 ] as const;
 
-/** `#kenapa`: why this exists, as the before-and-after the reader lives in. */
+/**
+ * `#kenapa`: why this exists, as the before-and-after the reader lives in.
+ *
+ * Two columns on a top rule, with no cell padding of their own: the rows start
+ * at the same left edge as the heading above them, so the comparison reads as
+ * one document instead of as two cards indented inside it.
+ */
 export function Why() {
   return (
     <section id="kenapa" className={MARKETING_SECTION}>
@@ -33,8 +39,8 @@ export function Why() {
           description="Karena nota yang salah nama atau salah total bukan cuma memalukan: pelanggan menanyakan ulang, dan kamu harus mencari jawabannya di chat."
         />
 
-        <div className="mt-7 grid gap-px bg-border sm:grid-cols-2">
-          <div className="bg-white p-5">
+        <div className="mt-7 grid gap-8 sm:grid-cols-2 sm:gap-12">
+          <div className="border-t border-border pt-4">
             <p className="text-sm font-semibold text-muted">Cara lama</p>
             <ul className="mt-3 space-y-3">
               {WITHOUT.map((item) => (
@@ -46,7 +52,7 @@ export function Why() {
             </ul>
           </div>
 
-          <div className="bg-mkt-wash p-5">
+          <div className="border-t-2 border-mkt-field pt-4">
             <p className="text-sm font-semibold text-mkt-field">Dengan Notain</p>
             <ul className="mt-3 space-y-3">
               {WITH.map((item) => (

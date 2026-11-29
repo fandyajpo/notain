@@ -33,6 +33,15 @@ type Props = {
   businessType?: BusinessSubtypeSlug | null;
   logoUrl?: string | null;
   className?: string;
+  /**
+   * Render the sheet for a narrow *box* rather than a narrow screen.
+   *
+   * The letterhead goes side by side from `sm` up, which is right when the sheet
+   * fills the window and wrong when it is placed in a 23rem column on a wide
+   * screen: the business block then breaks mid-word and an email splits across
+   * four lines. The landing hero picks this; the app never does.
+   */
+  compact?: boolean;
 };
 
 function businessInitials(name: string): string {
@@ -99,6 +108,7 @@ export function InvoicePreview({
   businessType = null,
   logoUrl,
   className,
+  compact = false,
 }: Props) {
   const theme = template.theme;
   const totals = calculateTotals({
@@ -134,7 +144,11 @@ export function InvoicePreview({
         // right into it. Stacking puts each on its own line at full width, so
         // nothing truncates and nothing overlaps.
         return (
-          <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <header
+            className={`flex flex-col gap-3 ${
+              compact ? '' : 'sm:flex-row sm:items-start sm:justify-between sm:gap-4'
+            }`}
+          >
             {/* `min-w-0` is what lets the business block shrink below its
                 content width; without it the flex item floors at min-content
                 and a nowrap sibling has nowhere to go. */}
@@ -183,7 +197,11 @@ export function InvoicePreview({
                 business block would otherwise push the number and dates into
                 one-word-per-line wraps. It keeps its width and the left side
                 truncates instead. */}
-            <div className="shrink-0 text-left whitespace-nowrap sm:text-right">
+            <div
+              className={`shrink-0 text-left whitespace-nowrap ${
+                compact ? '' : 'sm:text-right'
+              }`}
+            >
               <p
                 data-preview-part="title"
                 className="text-lg font-semibold tracking-tight transition-colors duration-300"

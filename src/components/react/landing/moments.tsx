@@ -28,7 +28,10 @@ const MOMENTS = [
   },
 ] as const;
 
-/** `#kapan`: the moments, ruled like a form instead of four floating cards. */
+/**
+ * `#kapan`: the moments, ruled like a form — one rule above each, no filled
+ * cards, and every line starting at the heading's left edge.
+ */
 export function Moments() {
   return (
     <section id="kapan" className={MARKETING_SECTION}>
@@ -38,12 +41,9 @@ export function Moments() {
           description="Empat momen yang paling sering terjadi di usaha kecil. Semuanya selesai di satu akun."
         />
 
-        <div className="mt-7 grid gap-px bg-border sm:grid-cols-2">
+        <div className="mt-7 grid gap-x-12 sm:grid-cols-2">
           {MOMENTS.map((moment) => (
-            <article
-              key={moment.when}
-              className="bg-white p-5 transition-colors hover:bg-mkt-wash"
-            >
+            <article key={moment.when} className="border-t border-border py-5">
               <h3 className="text-base font-semibold">{moment.when}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{moment.body}</p>
               <p className="mt-3 text-xs font-medium text-mkt-field">{moment.uses}</p>
