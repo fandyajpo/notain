@@ -1,8 +1,6 @@
 import { MotionConfig } from 'motion/react';
 import { Audience } from './audience';
-import { Why } from './why';
-import { Moments } from './moments';
-import { Bench, FeatureList } from './sections';
+import { Bench } from './sections';
 import { Testimonials } from './testimonials';
 import { PricingPreview } from './pricing-preview';
 import { FaqSection } from './faq-section';
@@ -10,13 +8,13 @@ import { FinaleCta } from './finale-cta';
 import { IslandBoundary } from '../ui/island-boundary';
 
 /**
- * The page below the hero, in reading order: who it is for, why it exists, when
- * it is needed, the three steps you can try, what already works, what other
- * owners say, the price list, the questions, and one last way in.
+ * The page below the hero, and nothing else: the band of shop types, the product
+ * itself (three steps, the live nota, the tags), the quotes, the price, the
+ * questions, and one last way in.
  *
- * Nine short sections instead of fourteen long ones, every one on the same
- * hairline rhythm, so the whole sheet can be read in about half the scroll it
- * used to take.
+ * Six blocks instead of nine. "Kenapa" and "Kapan" were two more sections saying
+ * what the demo already shows, so they are gone; the footer link that pointed at
+ * the first one went with them.
  *
  * This island mounts with `client:visible` (see `index.astro`), so its chunk is
  * only fetched as the reader scrolls toward it.
@@ -27,13 +25,7 @@ export function LandingRest() {
       <MotionConfig reducedMotion="user">
         <Audience />
 
-        <Why />
-
-        <Moments />
-
         <Bench />
-
-        <FeatureList />
 
         <Testimonials />
 

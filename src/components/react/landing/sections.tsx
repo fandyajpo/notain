@@ -494,44 +494,37 @@ export function Bench() {
           {tab === 'kirim' && <SendPanel />}
           {tab === 'lunas' && <StatusPanel />}
         </div>
+
+        {/* `#fitur`: the six things that already work, as tags on the same
+            section — the product is one block, not three. */}
+        <div id="fitur" className="mt-12 border-t border-border pt-8">
+          <p className="text-sm font-medium">Yang udah jalan</p>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {[
+              'Diskon & pajak auto',
+              'PDF A4',
+              'Pesan WA auto isi',
+              'Data pelanggan kelar',
+              'Import Excel / CSV',
+              'Logo usaha sendiri',
+            ].map((feature) => (
+              <li
+                key={feature}
+                className="flex items-center gap-1.5 rounded-pill border border-border px-4 py-2.5 text-sm transition-colors hover:border-mkt-field hover:text-mkt-field"
+              >
+                <Check
+                  size={14}
+                  strokeWidth={2.5}
+                  aria-hidden="true"
+                  className="shrink-0 text-mkt-field"
+                />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
 }
 
-const FEATURES = [
-  'Diskon & pajak auto',
-  'PDF A4',
-  'Pesan WA auto isi',
-  'Data pelanggan kelar',
-  'Import Excel / CSV',
-  'Logo usaha sendiri',
-] as const;
-
-/** `#fitur`: six tags rather than a page of sentences. */
-export function FeatureList() {
-  return (
-    <section id="fitur" className={MARKETING_SECTION}>
-      <div className={MARKETING_BOX}>
-        <SectionHead title="Fitur yang udah jalan." description="Semua ada di app hari ini." />
-
-        <ul className="mt-10 flex flex-wrap gap-2.5">
-          {FEATURES.map((feature) => (
-            <li
-              key={feature}
-              className="flex items-center gap-1.5 rounded-pill border border-border px-4 py-2.5 text-sm transition-colors hover:border-mkt-field hover:text-mkt-field"
-            >
-              <Check
-                size={14}
-                strokeWidth={2.5}
-                aria-hidden="true"
-                className="shrink-0 text-mkt-field"
-              />
-              {feature}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}

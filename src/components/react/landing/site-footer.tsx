@@ -55,11 +55,6 @@ export function SiteFooter({ anchorPrefix = '' }: Props) {
                   </a>
                 </li>
                 <li>
-                  <a href={`${anchorPrefix}#kenapa`} className={LINK}>
-                    Kenapa Notain
-                  </a>
-                </li>
-                <li>
                   <a href={`${anchorPrefix}#untuk-siapa`} className={LINK}>
                     Untuk siapa
                   </a>
