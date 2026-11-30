@@ -186,7 +186,7 @@ type Props = {
 export function Hero({ ctaHref, ctaLabel }: Props) {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative bg-mkt-field mkt-grid text-white">
+      <section className="relative rounded-b-[2rem] bg-mkt-field mkt-grid text-white sm:rounded-b-[2.5rem]">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 pb-12 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:items-center lg:gap-16 lg:pb-14 lg:pt-14">
           <div>
             <h1 className="text-balance text-[clamp(2.1rem,5.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.04em]">

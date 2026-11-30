@@ -37,7 +37,7 @@ export function Testimonials() {
     <section
       id="testimoni"
       aria-labelledby="testimoni-title"
-      className="scroll-mt-20 overflow-hidden border-t border-border bg-white py-16 sm:py-24"
+      className="scroll-mt-20 overflow-hidden border-t border-border py-16 sm:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <h2 id="testimoni-title" className={MARKETING_H2}>

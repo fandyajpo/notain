@@ -247,6 +247,19 @@
   padding-inline: 0.1em;
 }
 
+/**
+ * The page itself is a bookkeeping pad: a 32px grid in near-invisible ink, the
+ * same rule the blue field is drawn with. It is what makes the white sections
+ * read as one sheet instead of a stack of white blocks, and it is the subject's
+ * own paper rather than a decorative texture.
+ */
+@utility mkt-pad {
+  background-image:
+    linear-gradient(to right, rgb(16 24 40 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 24 40 / 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
 /* ---- The nota printing onto the hero's field.
 
    A CSS animation rather than a motion component, so it starts on the first

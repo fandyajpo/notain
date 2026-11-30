@@ -118,6 +118,14 @@ export function SiteFooter({ anchorPrefix = '' }: Props) {
           <p>© 2026 Notain. Dibuat untuk UMKM Indonesia.</p>
           <p>Nota dan data usahamu tersimpan di akun Notain.</p>
         </div>
+
+        {/* The page signs off with its own name, printed large and quiet on the
+            pad. Decoration only, hidden from AT, and it never scrolls wide. */}
+        <div aria-hidden="true" className="pointer-events-none -mb-6 select-none overflow-hidden">
+          <p className="till-figure text-center text-[clamp(4rem,16vw,12rem)] font-bold leading-[0.8] tracking-[-0.06em] text-ink/[0.07]">
+            notain
+          </p>
+        </div>
       </div>
     </footer>
   );

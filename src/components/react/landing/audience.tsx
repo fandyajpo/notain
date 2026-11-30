@@ -22,7 +22,7 @@ export function Audience() {
     <section
       id="untuk-siapa"
       aria-labelledby="untuk-siapa-title"
-      className="scroll-mt-20 overflow-hidden border-b border-border bg-white py-5"
+      className="scroll-mt-20 overflow-hidden border-b border-border py-5"
     >
       <h2 id="untuk-siapa-title" className="sr-only">
         Dipakai oleh

@@ -13,7 +13,7 @@ import { SplitWords } from './reveal';
 export function FinaleCta() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden bg-mkt-field mkt-grid text-white">
+      <section className="relative overflow-hidden rounded-t-[2rem] bg-mkt-field mkt-grid text-white sm:rounded-t-[2.5rem]">
         <motion.span
           aria-hidden="true"
           initial={{ opacity: 0, scale: 1.6, rotate: -16 }}
