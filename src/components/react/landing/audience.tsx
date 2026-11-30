@@ -1,4 +1,4 @@
-/** The shop types as objects on a band that slides; no sentence. */
+/** The business types Notain is built for, shown as a quiet text strip. */
 const TYPES = [
   'Warung',
   'Toko online',
@@ -9,43 +9,28 @@ const TYPES = [
   'Developer',
 ] as const;
 
-/**
- * `#untuk-siapa`: a band of objects rather than a list of words.
- *
- * The band is two copies of the same row, so translating it by half loops with no
- * seam. It pauses under a pointer, and `prefers-reduced-motion` freezes it. The
- * heading stays for the footer's jump target and for screen readers, hidden from
- * the page: the objects are the section.
- */
 export function Audience() {
   return (
     <section
       id="untuk-siapa"
       aria-labelledby="untuk-siapa-title"
-      className="scroll-mt-20 overflow-hidden border-y border-ink/10 bg-mkt-signal/45 py-5"
+      className="scroll-mt-20 border-y border-border bg-white py-6 sm:py-7"
     >
-      <h2 id="untuk-siapa-title" className="sr-only">
-        Dipakai oleh
-      </h2>
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-2 items-center gap-x-6 gap-y-4 px-5 sm:grid-cols-4 sm:px-8 xl:grid-cols-[auto_1fr] xl:gap-x-12">
+        <h2
+          id="untuk-siapa-title"
+          className="col-span-2 text-sm font-medium text-muted sm:col-span-4 xl:col-span-1"
+        >
+          Cocok untuk
+        </h2>
 
-      <div className="flex w-max animate-mkt-marquee items-center gap-3 hover:[animation-play-state:paused] [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-        {[0, 1].map((copy) => (
-          <div
-            key={copy}
-            aria-hidden={copy === 1 ? 'true' : undefined}
-            className="flex items-center gap-3"
-          >
-            {TYPES.map((type) => (
-              <span
-                key={`${copy}-${type}`}
-                className="inline-flex items-center gap-2 rounded-control border border-ink/15 bg-white/80 px-4 py-2.5 text-sm font-medium text-ink"
-              >
-                <span aria-hidden="true" className="size-1.5 rounded-pill bg-mkt-field" />
-                {type}
-              </span>
-            ))}
-          </div>
-        ))}
+        <ul className="col-span-2 grid grid-cols-2 gap-x-4 gap-y-3 sm:col-span-4 sm:grid-cols-4 xl:col-span-1 xl:flex xl:justify-between xl:gap-6">
+          {TYPES.map((type) => (
+            <li key={type} className="text-sm font-medium text-ink/75">
+              {type}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

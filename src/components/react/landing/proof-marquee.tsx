@@ -7,40 +7,25 @@ const PROOF_POINTS = [
   { title: 'Status nota', detail: 'Terkirim, lunas, atau batal.' },
 ] as const;
 
-/** A moving strip of real product details, not invented customer testimonials. */
+/** Product details, laid out as open columns rather than moving cards. */
 export function ProofMarquee() {
   return (
     <section
       id="hasil"
       aria-labelledby="hasil-title"
-      className="overflow-hidden bg-mkt-field py-12 text-white sm:py-16"
+      className="scroll-mt-20 border-y border-border bg-mkt-wash py-14 sm:py-20"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <h2 id="hasil-title" className={MARKETING_H2}>
           Satu alur, nota beres.
         </h2>
-      </div>
 
-      <div className="mt-8 overflow-hidden">
-        <div
-          className="flex w-max animate-mkt-marquee hover:[animation-play-state:paused] [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
-        >
-          {[0, 1].map((copy) => (
-            <div
-              key={copy}
-              aria-hidden={copy === 1 ? 'true' : undefined}
-              className="flex"
-            >
-              {PROOF_POINTS.map((item) => (
-                <article
-                  key={`${copy}-${item.title}`}
-                  className="w-[18rem] shrink-0 border-r border-white/25 px-6 py-1 first:pl-8"
-                >
-                  <p className="text-xl font-semibold">{item.title}</p>
-                  <p className="mt-1 text-sm text-white/85">{item.detail}</p>
-                </article>
-              ))}
-            </div>
+        <div className="mt-9 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {PROOF_POINTS.map((item) => (
+            <article key={item.title} className="border-t border-border pt-4">
+              <p className="text-lg font-semibold text-mkt-field">{item.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{item.detail}</p>
+            </article>
           ))}
         </div>
       </div>

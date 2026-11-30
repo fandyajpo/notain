@@ -165,16 +165,21 @@
   }
 }
 
+@utility focus-ring-on-field {
+  &:focus-visible {
+    outline: 2px solid var(--color-card);
+    outline-offset: 3px;
+  }
+}
+
 /**
- * A sheet of nota: paper stock under a soft light, with the dashed tear line a
- * till roll leaves above and below one receipt. Structure is the two dashed
- * rules, not a border around every side, so the sheet reads as cut paper.
+ * A flat sheet of nota with the dashed tear lines a till roll leaves above and
+ * below one receipt. Structure is the two dashed rules, not a border around
+ * every side, so the sheet reads as cut paper.
  */
 @utility receipt-sheet {
-  /* One step brighter than the paper page it lies on, with a cool falloff from
-     the top edge — the sheet is the lit thing, the page is the desk. */
+  /* The stock stays flat white; the dashed tear lines carry the paper cue. */
   background-color: var(--color-card);
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(241 245 249 / 0.65));
   border-block: 1.5px dashed color-mix(in srgb, var(--color-ink) 22%, transparent);
   color: var(--color-ink);
 }
@@ -217,15 +222,6 @@
   background-size: 32px 32px;
 }
 
-/** A highlighter stroke behind a price: marker ink, not a coloured word. */
-@utility mkt-marker {
-  background-image: linear-gradient(transparent 62%, var(--color-mkt-signal) 62%);
-  background-repeat: no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  padding-inline: 0.1em;
-}
-
 /* Keep marketing canvases and browser accents tied to Notain's shared palette. */
 .landing-world {
   background-color: var(--color-background);
@@ -256,22 +252,6 @@
 
 @utility animate-receipt-print {
   animation: receipt-print 900ms var(--ease-smooth) both;
-}
-
-/* ---- The object band under the hero: the shop types slide past, and stop
-   when the reader points at them. `prefers-reduced-motion` freezes it. */
-@keyframes mkt-marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@utility animate-mkt-marquee {
-  animation: mkt-marquee 34s linear infinite;
 }
 
 @layer base {  /*

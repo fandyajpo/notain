@@ -22,13 +22,11 @@ const TIER_CTA: Record<PlanTier, { href: string; label: string } | null> = {
 };
 
 /**
- * `#harga-preview`: the three plans as three short cards — what it costs, three
- * things it includes, and one button.
+ * `#harga-preview`: three open plan columns with their price, benefits, and action.
  *
  * Prices, taglines, benefits and the coming-soon flag come from
  * `core/billing/plan-benefits`, the same source `/pricing` renders from, so the
- * two surfaces cannot disagree. A ruled price list said the price in one line and
- * nothing else: no benefits, no button, and two thirds of every row empty.
+ * two surfaces cannot disagree.
  */
 export function PricingPreview() {
   return (
@@ -52,7 +50,7 @@ export function PricingPreview() {
           }
         />
 
-        <div className="mt-7 grid gap-4 sm:grid-cols-3">
+        <div className="mt-10 grid divide-y divide-border border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {PLAN_TIER_IDS.map((tier) => {
             const price = PLAN_PRICES[tier];
             const comingSoon = isPlanComingSoon(tier);
@@ -62,29 +60,23 @@ export function PricingPreview() {
             return (
               <article
                 key={tier}
-                className={`flex flex-col rounded-card border bg-card p-6 shadow-card ${
-                  primary ? 'border-mkt-field shadow-popover' : 'border-border'
-                }`}
+                className="flex flex-col py-6 sm:px-6 sm:first:pl-0 sm:last:pr-0"
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-sm font-semibold">
-                    {/* The recommended plan is marked the way a shop marks the
-                        price it wants read first. */}
-                    <span className={primary ? 'mkt-marker px-1' : undefined}>
-                      {TIER_NAMES[tier]}
-                    </span>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className={`text-sm font-semibold ${primary ? 'text-mkt-field' : ''}`}>
+                    {TIER_NAMES[tier]}
                   </span>
-                  <span className="till-figure shrink-0 text-sm">
+                  <span className="till-figure shrink-0 text-lg font-semibold">
                     {price.amount}
                     <span className="ml-1 text-xs font-normal text-muted">{price.period}</span>
                   </span>
                 </div>
 
-                <p className="mt-1 text-xs text-muted">
+                <p className="mt-2 text-xs text-muted">
                   {comingSoon ? PLAN_COMING_SOON_LABEL : PLAN_TAGLINES[tier]}
                 </p>
 
-                <ul className="mt-4 flex-1 space-y-2">
+                <ul className="mt-5 flex-1 space-y-2">
                   {PLAN_BENEFITS[tier].slice(0, 3).map((benefit) => (
                     <li key={benefit} className="flex items-start gap-2 text-sm leading-relaxed">
                       <Check
@@ -98,7 +90,7 @@ export function PricingPreview() {
                   ))}
                 </ul>
 
-                <div className="mt-5">
+                <div className="mt-6">
                   {comingSoon || !cta ? (
                     <p className="text-xs text-muted">{PLAN_COMING_SOON_LABEL}</p>
                   ) : (

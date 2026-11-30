@@ -6,7 +6,7 @@ import { createSampleInvoice } from '../../../core/invoice/sample';
 import { formatRupiah } from '../../../core/shared/money';
 import { BUILTIN_TEMPLATES } from '../../../core/template/builtins';
 import { resolveTemplate } from '../../../core/template/resolve';
-import { EASE, SplitWords } from './reveal';
+import { SplitWords } from './reveal';
 import { MagneticButton, TiltCard } from './interactive';
 
 /** One tab per built-in template, so the landing can never disagree with the picker. */
@@ -55,7 +55,7 @@ function PreviewStage() {
       <div
         role="tablist"
         aria-label="Pilih tampilan nota"
-        className="flex items-center gap-1 border-b border-ink/15"
+        className="flex items-center gap-1 border-b border-white/25"
       >
         {TEMPLATES.map((item) => {
           const active = item.id === templateId;
@@ -66,15 +66,15 @@ function PreviewStage() {
               role="tab"
               aria-selected={active}
               onClick={() => setTemplateId(item.id)}
-              className={`relative px-2.5 py-3 text-sm font-medium transition-colors focus-ring ${
-                active ? 'text-ink' : 'text-muted hover:text-ink'
+              className={`relative px-2.5 py-3 text-sm font-medium transition-colors focus-ring-on-field ${
+                active ? 'text-white' : 'text-mkt-signal hover:text-white'
               }`}
             >
               {item.label}
               {active && (
                 <motion.span
                   layoutId="hero-template-tab"
-                  className="absolute inset-x-2 -bottom-px h-0.5 bg-mkt-field"
+                  className="absolute inset-x-2 -bottom-px h-0.5 bg-white"
                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                 />
               )}
@@ -150,23 +150,15 @@ function PreviewStage() {
         </TiltCard>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
-        {CHIPS.map((chip, index) => (
-          <motion.span
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        {CHIPS.map((chip) => (
+          <span
             key={chip.label}
-            initial={false}
-            animate={{ y: [0, -3, 0] }}
-            transition={{
-              duration: 3.2 + index * 0.45,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: index * 0.3,
-            }}
-            className="inline-flex items-center gap-1.5 rounded-pill border border-mkt-field/15 bg-white/80 px-2.5 py-1.5 text-[11px] font-medium text-ink"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-mkt-signal"
           >
-            <chip.icon size={12} aria-hidden="true" className="text-mkt-field" />
+            <chip.icon size={13} aria-hidden="true" className="text-mkt-signal" />
             {chip.label}
-          </motion.span>
+          </span>
         ))}
       </div>
     </div>
@@ -182,59 +174,69 @@ type Props = {
 export function Hero({ ctaHref, ctaLabel }: Props) {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative bg-mkt-wash text-ink">
-        <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 pb-10 pt-9 sm:px-8 sm:pb-12 sm:pt-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12 lg:py-12">
+      <section className="relative bg-mkt-field text-white">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)] lg:items-center lg:gap-12 xl:grid-cols-[minmax(22rem,1.4fr)_minmax(18rem,1fr)_minmax(10rem,0.65fr)] xl:gap-8">
           <div className="min-w-0">
-            <h1 className="text-balance text-[clamp(2.6rem,5.4vw,4.1rem)] font-bold leading-[0.98] tracking-[-0.04em]">
+            <h1 className="text-balance text-[clamp(2.8rem,5vw,4.25rem)] font-medium leading-[0.94] tracking-[-0.04em]">
               <SplitWords text="Nota rapi." className="block" delay={0.05} immediate />
               <SplitWords text="Urusan beres." className="block" delay={0.18} immediate />
             </h1>
 
-            <motion.p
-              initial={false}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
-              className="mt-4 max-w-md text-base leading-relaxed text-ink/80"
-            >
+            <p className="mt-5 max-w-md text-base leading-relaxed text-mkt-signal">
               Hitung otomatis. Simpan PDF. Lampirkan lewat WhatsApp.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
-              className="mt-6 flex flex-wrap items-center gap-3"
-            >
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <MagneticButton
                 href={ctaHref}
-                className="button-interaction group inline-flex h-11 items-center gap-2 rounded-control bg-mkt-field px-5 text-sm font-semibold text-white shadow-button transition-colors hover:bg-mkt-field/90 focus-ring"
+                className="button-interaction group inline-flex h-11 items-center gap-2 rounded-control bg-white px-5 text-sm font-semibold text-mkt-field shadow-button transition-colors hover:bg-white/90 focus-ring-on-field"
               >
                 {ctaLabel}
                 <ArrowRight
                   size={16}
                   aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:translate-x-1"
+                  className="text-mkt-field transition-transform duration-300 group-hover:translate-x-1"
                 />
               </MagneticButton>
 
               <a
                 href="#contoh"
-                className="inline-flex h-11 items-center px-2 text-sm font-semibold text-ink underline decoration-mkt-field/40 underline-offset-4 hover:text-mkt-field focus-ring"
+                className="button-interaction inline-flex h-11 items-center rounded-control border border-white/40 px-4 text-sm font-semibold text-white transition-colors hover:border-white/70 hover:bg-white/10 focus-ring-on-field"
               >
                 Lihat contoh
               </a>
-            </motion.div>
+            </div>
           </div>
 
-          <div
-            id="contoh"
-            className="mx-auto w-full max-w-[23rem] scroll-mt-24"
-          >
-            <p className="mb-2.5 text-center text-xs font-medium text-ink/75">
+          <div id="contoh" className="mx-auto w-full max-w-[23rem] scroll-mt-24">
+            <p className="mb-2.5 text-center text-xs font-medium text-mkt-signal">
               Contoh nota, data simulasi
             </p>
             <PreviewStage />
           </div>
+
+          <aside aria-label="Fitur Notain" className="hidden xl:block">
+            <ul className="space-y-7 border-l border-white/25 pl-5">
+              <li>
+                <p className="text-sm font-semibold">Total otomatis</p>
+                <p className="mt-1 text-sm leading-relaxed text-mkt-signal">
+                  Diskon dan pajak langsung dihitung.
+                </p>
+              </li>
+              <li>
+                <p className="text-sm font-semibold">PDF A4</p>
+                <p className="mt-1 text-sm leading-relaxed text-mkt-signal">
+                  Simpan nota dari pratinjau.
+                </p>
+              </li>
+              <li>
+                <p className="text-sm font-semibold">WhatsApp</p>
+                <p className="mt-1 text-sm leading-relaxed text-mkt-signal">
+                  Lampirkan PDF, lalu kirim sendiri.
+                </p>
+              </li>
+            </ul>
+          </aside>
         </div>
       </section>
     </MotionConfig>
