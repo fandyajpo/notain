@@ -228,15 +228,12 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
 
           <div
             id="contoh"
-            className="relative isolate mx-auto w-full max-w-[23rem] scroll-mt-24"
+            className="mx-auto w-full max-w-[23rem] scroll-mt-24"
           >
-            <div aria-hidden="true" className="hero-aurora" />
-            <div className="relative z-10">
-              <p className="mb-2.5 text-center text-xs font-medium text-ink/75">
-                Contoh nota, data simulasi
-              </p>
-              <PreviewStage />
-            </div>
+            <p className="mb-2.5 text-center text-xs font-medium text-ink/75">
+              Contoh nota, data simulasi
+            </p>
+            <PreviewStage />
           </div>
         </div>
       </section>

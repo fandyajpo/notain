@@ -258,43 +258,6 @@
   animation: receipt-print 900ms var(--ease-smooth) both;
 }
 
-/* A slow, cool gradient drift keeps the hero focused on the receipt itself. */
-.hero-aurora {
-  position: absolute;
-  inset: -1.5rem -1rem;
-  overflow: hidden;
-  border-radius: 2.5rem;
-  pointer-events: none;
-}
-
-.hero-aurora::before {
-  position: absolute;
-  inset: -14%;
-  content: '';
-  background:
-    radial-gradient(
-      ellipse at 35% 42%,
-      color-mix(in srgb, var(--color-mkt-field) 30%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      ellipse at 68% 58%,
-      color-mix(in srgb, var(--color-mkt-signal) 85%, transparent),
-      transparent 64%
-    );
-  animation: hero-aurora-drift 14s ease-in-out infinite alternate;
-}
-
-@keyframes hero-aurora-drift {
-  from {
-    transform: translate3d(-2%, 1%, 0) rotate(-3deg) scale(0.98);
-  }
-
-  to {
-    transform: translate3d(2%, -1%, 0) rotate(3deg) scale(1.04);
-  }
-}
-
 /* ---- The object band under the hero: the shop types slide past, and stop
    when the reader points at them. `prefers-reduced-motion` freezes it. */
 @keyframes mkt-marquee {
