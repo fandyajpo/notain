@@ -175,7 +175,7 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative bg-mkt-field text-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)] lg:items-start lg:gap-12 xl:grid-cols-[minmax(22rem,1.4fr)_minmax(18rem,1fr)_minmax(13rem,0.65fr)] xl:gap-8">
+        <div className="mx-auto grid w-full max-w-6xl gap-7 px-5 py-9 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)] lg:items-start lg:gap-12 xl:grid-cols-[minmax(22rem,1.4fr)_minmax(18rem,1fr)_minmax(13rem,0.65fr)] xl:gap-8">
           <div className="min-w-0">
             <h1 className="text-balance text-[clamp(2.8rem,5vw,4.25rem)] font-medium leading-[0.94] tracking-[-0.04em]">
               <SplitWords text="Nota rapi." className="block" delay={0.05} immediate />

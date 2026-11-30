@@ -12,8 +12,8 @@ const GROUP = 'text-sm font-medium';
 export function SiteFooter({ anchorPrefix = '' }: Props) {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-9 px-5 py-10 sm:px-8">
-        <div className="flex flex-col gap-9 sm:flex-row sm:justify-between sm:gap-12">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-5 py-8 sm:px-8">
+        <div className="flex flex-col gap-7 sm:flex-row sm:justify-between sm:gap-12">
           <div className="max-w-xs">
             <a href="/" className="flex items-center gap-2 font-semibold tracking-tight text-ink">
               <img
@@ -30,7 +30,7 @@ export function SiteFooter({ anchorPrefix = '' }: Props) {
             </p>
           </div>
 
-          <nav className="grid grid-cols-2 gap-x-10 gap-y-7 text-sm sm:grid-cols-3 sm:gap-x-14">
+          <nav className="grid grid-cols-2 gap-x-10 gap-y-5 text-sm sm:grid-cols-3 sm:gap-x-14">
             <div>
               <p className={GROUP}>Produk</p>
               <ul className="mt-2.5 space-y-2">
@@ -114,7 +114,7 @@ export function SiteFooter({ anchorPrefix = '' }: Props) {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-1 border-t border-border pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1 border-t border-border pt-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Notain. Dibuat untuk UMKM Indonesia.</p>
           <p>Nota dan data usahamu tersimpan di akun Notain.</p>
         </div>
@@ -122,7 +122,7 @@ export function SiteFooter({ anchorPrefix = '' }: Props) {
         {/* The page signs off with its own name, printed large and quiet on the
             pad. Decoration only, hidden from AT, and it never scrolls wide. */}
         <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
-          <p className="till-figure text-center text-[clamp(3rem,12vw,8rem)] font-bold leading-[0.9] tracking-[-0.04em] text-ink/[0.07]">
+          <p className="till-figure text-center text-[clamp(2.5rem,8vw,6rem)] font-bold leading-[0.9] tracking-[-0.04em] text-ink/[0.07]">
             notain
           </p>
         </div>

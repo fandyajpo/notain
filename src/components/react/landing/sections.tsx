@@ -423,44 +423,25 @@ export function Bench() {
           title="Tiga langkah, coba sendiri."
           description="Angkanya beneran berubah."
         />
-        <p className="mt-5 text-xs font-medium text-muted">
+        <p className="mt-3 text-xs font-medium text-muted">
           Data simulasi. Ubah jumlah untuk melihat total.
         </p>
 
-        <ol className="mt-8 grid gap-x-12 sm:grid-cols-3">
+        <ol className="mt-6 grid gap-4 sm:grid-cols-3">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="pt-5">
-              {/* Each rule is drawn across its column, one after another, then
-                  the number pops: the page prints the sequence. */}
-              <motion.span
-                aria-hidden="true"
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 0.5, delay: index * 0.12, ease: EASE }}
-                className="block h-0.5 origin-left bg-ink/15"
-              />
-              <motion.span
-                initial={{ scale: 0.7, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 380,
-                  damping: 18,
-                  delay: 0.2 + index * 0.12,
-                }}
-                className="till-figure mt-3 inline-block text-xs font-semibold text-mkt-field"
-              >
+            <li key={step.title} className="flex items-start gap-3 border-t border-border pt-3">
+              <span className="till-figure shrink-0 pt-0.5 text-xs font-semibold text-mkt-field">
                 {index + 1}
-              </motion.span>
-              <h3 className="mt-2 text-base font-semibold">{step.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{step.body}</p>
+              </span>
+              <div>
+                <h3 className="text-base font-semibold">{step.title}</h3>
+                <p className="mt-0.5 text-sm leading-relaxed text-muted">{step.body}</p>
+              </div>
             </li>
           ))}
         </ol>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <h3 className="text-base font-semibold">Coba sendiri: satu nota.</h3>
 
           <div role="tablist" aria-label="Bagian nota" className="flex items-center gap-1">
@@ -491,7 +472,7 @@ export function Bench() {
           role="tabpanel"
           id={`panel-${tab}`}
           aria-labelledby={tab}
-          className="receipt-sheet mt-6 min-h-[19rem] rounded-card p-6"
+          className="receipt-sheet mt-5 min-h-52 sm:min-h-[19rem] rounded-card p-6"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -510,7 +491,7 @@ export function Bench() {
 
         {/* `#fitur`: the six things that already work, as tags on the same
             section — the product is one block, not three. */}
-        <div id="fitur" className="mt-12 border-t border-border pt-8">
+        <div id="fitur" className="mt-8 border-t border-border pt-6">
           <p className="text-sm font-medium">Yang udah jalan</p>
           <ul className="mt-4 flex flex-wrap gap-2.5">
             {[

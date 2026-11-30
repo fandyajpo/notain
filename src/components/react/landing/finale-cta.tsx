@@ -19,7 +19,7 @@ export function FinaleCta({ landing = false }: Props) {
       <section
         className={`relative overflow-hidden rounded-t-[2rem] bg-mkt-field ${texture} text-white sm:rounded-t-[2.5rem]`}
       >
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-5 py-12 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-16">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 py-9 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-12">
           <div className="max-w-lg">
             <h2 className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
               <SplitWords text={landing ? 'Mulai dari satu nota.' : 'Gas bikin nota pertama.'} />

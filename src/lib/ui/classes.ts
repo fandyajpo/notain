@@ -147,14 +147,13 @@ export const PAGE_GAP = 'flex flex-col gap-6';
 /**
  * The public marketing pages' rhythm: one vertical scale for the whole site.
  *
- * A section is 96px of air above and below from `sm` up (64px on a phone), the
+ * A section has 64px of air above and below from `sm` up (40px on a phone), the
  * content sits in one 1152px box with 20px phone gutters and 32px desktop
- * gutters, and the gap from a heading to what it introduces is always the same
- * `mt-10`. Before this every section retyped its own padding and the page read
- * as eleven different documents.
+ * gutters, and the gap from a heading to what it introduces stays deliberate
+ * without leaving oversized seams between short sections.
  */
 export const MARKETING_SECTION = 'scroll-mt-20 border-t border-border';
-export const MARKETING_BOX = 'mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24';
+export const MARKETING_BOX = 'mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-16';
 
 /** Section heading of the public site: one size for the whole page. */
 export const MARKETING_H2 =
