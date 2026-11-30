@@ -85,48 +85,50 @@ function PreviewStage() {
 
       <div className="animate-receipt-print mt-4">
         <TiltCard max={3}>
-          <div className="receipt-sheet rounded-[1.125rem] p-5 shadow-raised">
-            <div className="flex items-start justify-between gap-3 border-b border-rule pb-2.5">
+          <div className="rounded-[1.125rem] border border-rule bg-white p-5">
+            <div className="flex items-start justify-between gap-3 border-b border-rule pb-3.5">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span
-                  className="flex size-8 shrink-0 items-center justify-center rounded-control text-[11px] font-semibold"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
                   style={{ backgroundColor: template.theme.accentSoft, color: template.theme.accent }}
                 >
                   {initials(issuer)}
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">{issuer}</p>
-                  <p className="till-figure text-xs text-muted">{sample.draft.invoiceNumber}</p>
+                  <p className="till-figure mt-0.5 text-[11px] text-muted">
+                    {sample.draft.invoiceNumber}
+                  </p>
                 </div>
               </div>
 
-              <motion.span
-                initial={{ opacity: 0, scale: 1.4, rotate: -14 }}
-                whileInView={{ opacity: 1, scale: 1, rotate: -8 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.35 }}
-                className="receipt-stamp shrink-0 bg-mkt-signal text-ink"
-              >
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-pill bg-accent-soft px-2.5 py-1 text-[10px] font-semibold text-accent">
+                <CheckCheck size={12} aria-hidden="true" />
                 Lunas
-              </motion.span>
+              </span>
             </div>
 
-            <ul className="mt-2.5 space-y-1 text-xs">
-              {sample.draft.items.map((item) => (
-                <li key={item.id} className="flex items-baseline justify-between gap-3">
-                  <span className="min-w-0 truncate">
-                    {item.name}
-                    <span className="text-muted"> ×{item.quantity}</span>
-                  </span>
-                  <span className="till-figure shrink-0">
-                    {formatRupiah(item.unitPrice * item.quantity)}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-4">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                Rincian
+              </p>
+              <ul className="space-y-2 text-xs">
+                {sample.draft.items.map((item) => (
+                  <li key={item.id} className="flex items-baseline justify-between gap-3">
+                    <span className="min-w-0 truncate">
+                      {item.name}
+                      <span className="text-muted"> ×{item.quantity}</span>
+                    </span>
+                    <span className="till-figure shrink-0">
+                      {formatRupiah(item.unitPrice * item.quantity)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-            <div className="mt-2.5 flex items-baseline justify-between border-t border-rule pt-2">
-              <span className="text-xs font-medium">Total</span>
+            <div className="mt-4 flex items-baseline justify-between border-t border-rule pt-3">
+              <span className="text-xs font-medium text-muted">Total</span>
               <span
                 className="till-figure text-base font-semibold"
                 style={{ color: template.theme.accent }}
@@ -135,9 +137,15 @@ function PreviewStage() {
               </span>
             </div>
 
-            <p className="till-figure mt-1.5 truncate text-[11px] text-muted">
-              {sample.draft.customerName} · {sample.draft.customerPhone}
-            </p>
+            <div className="mt-3 border-t border-rule pt-3">
+              <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
+                Pelanggan
+              </p>
+              <p className="mt-1 text-xs font-medium">{sample.draft.customerName}</p>
+              <p className="till-figure mt-0.5 text-[11px] text-muted">
+                {sample.draft.customerPhone}
+              </p>
+            </div>
           </div>
         </TiltCard>
       </div>
@@ -223,10 +231,6 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
             className="relative isolate mx-auto w-full max-w-[23rem] scroll-mt-24"
           >
             <div aria-hidden="true" className="hero-aurora" />
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-2 bottom-5 top-10 rotate-2 rounded-[1.75rem] bg-mkt-signal/80"
-            />
             <div className="relative z-10">
               <p className="mb-2.5 text-center text-xs font-medium text-ink/75">
                 Contoh nota, data simulasi
