@@ -19,11 +19,9 @@ test('landing page renders and hydrates without errors', async ({ page }) => {
   await expect(page.getByRole('banner').getByRole('link', { name: 'Masuk' })).toBeVisible({
     timeout: 15_000,
   });
-  await expect(
-    page.getByRole('heading', { name: 'Bikin nota, hitung auto, langsung kirim.' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Nota rapi. Urusan beres.' })).toBeVisible();
   await expect(page.locator('[data-rich-output]').first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Gas bikin nota' }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Buat nota gratis' }).first()).toBeVisible();
 
   // The island's module must have actually loaded — a stale dep-optimizer
   // makes this a 504 and hydration dies with a dynamic-import error.

@@ -1,7 +1,7 @@
 import { MotionConfig } from 'motion/react';
 import { Audience } from './audience';
 import { Bench } from './sections';
-import { Testimonials } from './testimonials';
+import { ProofMarquee } from './proof-marquee';
 import { PricingPreview } from './pricing-preview';
 import { FaqSection } from './faq-section';
 import { FinaleCta } from './finale-cta';
@@ -9,7 +9,7 @@ import { IslandBoundary } from '../ui/island-boundary';
 
 /**
  * The page below the hero, and nothing else: the band of shop types, the product
- * itself (three steps, the live nota, the tags), the quotes, the price, the
+ * itself (three steps, the live nota, the tags), product proof, the price, the
  * questions, and one last way in.
  *
  * Six blocks instead of nine. "Kenapa" and "Kapan" were two more sections saying
@@ -27,13 +27,13 @@ export function LandingRest() {
 
         <Bench />
 
-        <Testimonials />
+        <ProofMarquee />
 
         <PricingPreview />
 
         <FaqSection />
 
-        <FinaleCta />
+        <FinaleCta landing />
       </MotionConfig>
     </IslandBoundary>
   );

@@ -22,7 +22,7 @@ export function Audience() {
     <section
       id="untuk-siapa"
       aria-labelledby="untuk-siapa-title"
-      className="scroll-mt-20 overflow-hidden border-b border-border py-5"
+      className="scroll-mt-20 overflow-hidden border-y border-ink/10 bg-mkt-signal/45 py-5"
     >
       <h2 id="untuk-siapa-title" className="sr-only">
         Dipakai oleh
@@ -38,7 +38,7 @@ export function Audience() {
             {TYPES.map((type) => (
               <span
                 key={`${copy}-${type}`}
-                className="inline-flex items-center gap-2 rounded-pill border border-border px-4 py-2 text-sm"
+                className="inline-flex items-center gap-2 rounded-control border border-ink/15 bg-white/80 px-4 py-2.5 text-sm font-medium text-ink"
               >
                 <span aria-hidden="true" className="size-1.5 rounded-pill bg-mkt-field" />
                 {type}

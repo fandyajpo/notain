@@ -423,8 +423,11 @@ export function Bench() {
           title="Tiga langkah, coba sendiri."
           description="Angkanya beneran berubah."
         />
+        <p className="mt-5 text-xs font-medium text-muted">
+          Data simulasi. Ubah jumlah untuk melihat total.
+        </p>
 
-        <ol className="mt-10 grid gap-x-12 sm:grid-cols-3">
+        <ol className="mt-8 grid gap-x-12 sm:grid-cols-3">
           {STEPS.map((step, index) => (
             <li key={step.title} className="pt-5">
               {/* Each rule is drawn across its column, one after another, then

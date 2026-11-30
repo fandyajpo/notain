@@ -24,20 +24,16 @@ const structuredData = {
 ---
 
 <Layout
-  title="Notain | Buat dan bagikan nota untuk usahamu"
-  description="Buat nota, simpan pelanggan, hitung total otomatis, lalu bagikan PDF lewat WhatsApp. Gratis untuk warung, toko online, pekerja lepas, dan usaha kecil."
+  title="Notain | Buat nota, hitung otomatis"
+  description="Buat nota untuk usahamu, hitung total otomatis, dan simpan sebagai PDF. Lampirkan sendiri lewat WhatsApp. Paket dasar gratis."
 >
   <script
     is:inline
     type="application/ld+json"
     set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
   />
-  <!-- Three islands, not one: the top hydrates now because the header and the
-       scroll progress react immediately, while the sections and the footer mount
-       only as they approach the viewport (`client:visible`), keeping their
-       chunks off the first load. The page itself is plain HTML — a white page,
-       because the blue field belongs to the hero and closes the page again. -->
-  <div class="mkt-pad min-h-screen overflow-x-clip bg-white text-ink">
+  <!-- The hero hydrates immediately; longer sections and the footer stay lazy. -->
+  <div class="landing-world min-h-screen overflow-x-clip">
     <LandingTop client:load>
       <LandingRest client:visible />
     </LandingTop>

@@ -8,7 +8,6 @@ import { BUILTIN_TEMPLATES } from '../../../core/template/builtins';
 import { resolveTemplate } from '../../../core/template/resolve';
 import { EASE, SplitWords } from './reveal';
 import { MagneticButton, TiltCard } from './interactive';
-import { BUTTON_ON_FIELD_QUIET } from '../../../lib/ui/classes';
 
 /** One tab per built-in template, so the landing can never disagree with the picker. */
 const TEMPLATES = BUILTIN_TEMPLATES.map((template) => ({
@@ -33,13 +32,8 @@ function initials(name: string): string {
 }
 
 /**
- * The nota in the hero: a ticket, not the whole document.
- *
- * The full sheet is two screens tall next to the pitch, and a frame around it
- * always ends up cutting a row. The hero shows the part a buyer recognises —
- * who, what, how much, paid — and the demo below is where the whole document
- * and its calculator live. The template tabs change its ink, which is what a
- * template actually changes.
+ * A small, complete nota preview. The sample stays in one piece at every width;
+ * the interactive template tabs change its printed accent.
  */
 function PreviewStage() {
   const [templateId, setTemplateId] = useState(BUILTIN_TEMPLATES[0]?.id ?? '');
@@ -61,7 +55,7 @@ function PreviewStage() {
       <div
         role="tablist"
         aria-label="Pilih tampilan nota"
-        className="flex items-center gap-1 border-b border-white/25"
+        className="flex items-center gap-1 border-b border-ink/15"
       >
         {TEMPLATES.map((item) => {
           const active = item.id === templateId;
@@ -73,14 +67,14 @@ function PreviewStage() {
               aria-selected={active}
               onClick={() => setTemplateId(item.id)}
               className={`relative px-2.5 py-3 text-sm font-medium transition-colors focus-ring ${
-                active ? 'text-white' : 'text-white/80 hover:text-white'
+                active ? 'text-ink' : 'text-muted hover:text-ink'
               }`}
             >
               {item.label}
               {active && (
                 <motion.span
                   layoutId="hero-template-tab"
-                  className="absolute inset-x-2 -bottom-px h-0.5 bg-mkt-signal"
+                  className="absolute inset-x-2 -bottom-px h-0.5 bg-mkt-field"
                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                 />
               )}
@@ -89,11 +83,9 @@ function PreviewStage() {
         })}
       </div>
 
-      {/* A CSS animation, not a motion component: it starts on the first paint,
-          so the ticket is on the page even before the island hydrates. */}
-      <div className="animate-receipt-print mt-5">
-        <TiltCard max={4}>
-          <div className="receipt-sheet rounded-card p-5 shadow-modal">
+      <div className="animate-receipt-print mt-4">
+        <TiltCard max={3}>
+          <div className="receipt-sheet rounded-[1.125rem] p-5 shadow-raised">
             <div className="flex items-start justify-between gap-3 border-b border-rule pb-2.5">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span
@@ -108,12 +100,11 @@ function PreviewStage() {
                 </div>
               </div>
 
-              {/* The stamp lands when the ticket does. */}
               <motion.span
                 initial={{ opacity: 0, scale: 1.4, rotate: -14 }}
                 whileInView={{ opacity: 1, scale: 1, rotate: -8 }}
                 viewport={{ once: true, amount: 0.4 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.45 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.35 }}
                 className="receipt-stamp shrink-0 bg-mkt-signal text-ink"
               >
                 Lunas
@@ -151,21 +142,21 @@ function PreviewStage() {
         </TiltCard>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-end gap-1.5">
+      <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
         {CHIPS.map((chip, index) => (
           <motion.span
             key={chip.label}
             initial={false}
-            animate={{ y: [0, -4, 0] }}
+            animate={{ y: [0, -3, 0] }}
             transition={{
-              duration: 3 + index * 0.5,
+              duration: 3.2 + index * 0.45,
               repeat: Infinity,
               ease: 'easeInOut',
-              delay: index * 0.35,
+              delay: index * 0.3,
             }}
-            className="inline-flex items-center gap-1.5 rounded-pill border border-white/30 px-2 py-1 text-[11px] text-white"
+            className="inline-flex items-center gap-1.5 rounded-pill border border-mkt-field/15 bg-white/80 px-2.5 py-1.5 text-[11px] font-medium text-ink"
           >
-            <chip.icon size={12} aria-hidden="true" className="text-mkt-signal" />
+            <chip.icon size={12} aria-hidden="true" className="text-mkt-field" />
             {chip.label}
           </motion.span>
         ))}
@@ -179,39 +170,36 @@ type Props = {
   ctaLabel: string;
 };
 
-/**
- * The first screen: the pitch and the brand on the left, the nota on the right,
- * both standing on the page's one blue field.
- */
+/** The first screen pairs a direct offer with the nota it produces. */
 export function Hero({ ctaHref, ctaLabel }: Props) {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative rounded-b-[2rem] bg-mkt-field mkt-grid text-white sm:rounded-b-[2.5rem]">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 pb-12 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:items-center lg:gap-16 lg:pb-14 lg:pt-14">
-          <div>
-            <h1 className="text-balance text-[clamp(2.1rem,5.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.04em]">
-              <SplitWords text="Bikin nota, hitung auto," className="block" delay={0.05} immediate />
-              <SplitWords text="langsung kirim." className="block" delay={0.2} immediate />
+      <section className="relative bg-mkt-wash text-ink">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 pb-10 pt-9 sm:px-8 sm:pb-12 sm:pt-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12 lg:py-12">
+          <div className="min-w-0">
+            <h1 className="text-balance text-[clamp(2.6rem,5.4vw,4.1rem)] font-bold leading-[0.98] tracking-[-0.04em]">
+              <SplitWords text="Nota rapi." className="block" delay={0.05} immediate />
+              <SplitWords text="Urusan beres." className="block" delay={0.18} immediate />
             </h1>
 
             <motion.p
               initial={false}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
-              className="mt-5 max-w-md text-base leading-relaxed text-white/90"
+              transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
+              className="mt-4 max-w-md text-base leading-relaxed text-ink/80"
             >
-              Nota, total, PDF, WhatsApp. Semua beres dari HP, tanpa install.
+              Hitung otomatis. Simpan PDF. Lampirkan lewat WhatsApp.
             </motion.p>
 
             <motion.div
               initial={false}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
+              className="mt-6 flex flex-wrap items-center gap-3"
             >
               <MagneticButton
                 href={ctaHref}
-                className="button-interaction group inline-flex h-11 items-center gap-2 rounded-control bg-mkt-signal px-5 text-sm font-semibold text-ink shadow-button transition-colors hover:bg-mkt-signal/90 focus-ring"
+                className="button-interaction group inline-flex h-11 items-center gap-2 rounded-control bg-mkt-field px-5 text-sm font-semibold text-white shadow-button transition-colors hover:bg-mkt-field/90 focus-ring"
               >
                 {ctaLabel}
                 <ArrowRight
@@ -221,22 +209,27 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
                 />
               </MagneticButton>
 
-              <a href="#contoh" className={BUTTON_ON_FIELD_QUIET}>
-                Intip contohnya
+              <a
+                href="#contoh"
+                className="inline-flex h-11 items-center px-2 text-sm font-semibold text-ink underline decoration-mkt-field/40 underline-offset-4 hover:text-mkt-field focus-ring"
+              >
+                Lihat contoh
               </a>
             </motion.div>
-
-            {/* The three facts are in the closing band: the hero stays short. */}
           </div>
 
-          <div id="contoh" className="scroll-mt-24">
-            <PreviewStage />
+          <div id="contoh" className="relative mx-auto w-full max-w-[23rem] scroll-mt-24">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-2 bottom-5 top-10 rotate-2 rounded-[1.75rem] bg-mkt-signal/80"
+            />
+            <div className="relative z-10">
+              <p className="mb-2.5 text-center text-xs font-medium text-ink/75">
+                Contoh nota, data simulasi
+              </p>
+              <PreviewStage />
+            </div>
           </div>
-        </div>
-
-        {/* The tear line of the roll: the field ends where a receipt does. */}
-        <div aria-hidden="true" className="mx-auto w-full max-w-6xl px-5 pb-5 sm:px-8">
-          <div className="h-0 border-t-2 border-dashed border-white/25" />
         </div>
       </section>
     </MotionConfig>

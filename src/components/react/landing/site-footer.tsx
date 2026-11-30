@@ -26,7 +26,7 @@ export function SiteFooter({ anchorPrefix = '' }: Props) {
               Notain
             </a>
             <p className="mt-2.5 text-sm leading-relaxed text-muted">
-              Buat nota, simpan PDF, lalu buka WhatsApp untuk melampirkan dan mengirimnya.
+              Buat nota, simpan PDF, lalu lampirkan sendiri di WhatsApp.
             </p>
           </div>
 
