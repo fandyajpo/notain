@@ -51,14 +51,8 @@ const MUTED_LINK = 'font-medium text-foreground underline underline-offset-2 hov
 ---
 
 <Layout title={page.title} description={page.description}>
-  <!-- Same static shell as ContentPage (dot texture, marketing header, shared
-       footer) but a wider column: this page carries card grids, not prose. -->
-  <div class="min-h-screen overflow-x-clip">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none fixed inset-0 -z-10 texture-dots [mask-image:linear-gradient(to_bottom,transparent,black_8%,black_92%,transparent)]"
-    ></div>
-
+  <!-- Shared Notain canvas and marketing chrome, with a wider column for grids. -->
+  <div class="landing-world min-h-screen overflow-x-clip">
     <SiteHeader anchorPrefix="/" />
 
     <main id="konten" tabindex="-1" class="mx-auto w-full max-w-5xl px-5 py-16 sm:px-8">

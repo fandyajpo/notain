@@ -2,10 +2,9 @@
 
 /*
  * ── Design tokens ───────────────────────────────────────────────────────────
- * The whole app picks a *role*, never a raw color. Ground stays the warm
- * off-white brand canvas; saturated hues are reserved for primary actions and
- * status. Every semantic state ships as three values: the hue (borders/icons),
- * its foreground (text on white or on the soft tint), and a soft tint (fills).
+ * The whole app picks a *role*, never a raw color. The canvas is off-white,
+ * blue carries actions, and yellow is the restrained signal. Semantic states
+ * keep distinct hues and contrast-safe foregrounds and tints.
  */
 @theme {
   /* Surfaces: background ground → card (raised) → sunken (recessed wells). */
@@ -28,20 +27,19 @@
   --color-rule: #e6e1d6;
 
   /*
-   * The nota's own materials, and the public site's ground.
+   * Shared materials for Notain's public pages and interface.
    *
-   * Marketing pages are painted paper (`bg-paper`) and print in `ink`; a
-   * surface that *is* a nota — the hero sample, a demo sheet — is the brighter
-   * `card` white sitting on it. The app keeps the neutral canvas: its chrome is
-   * software, not stationery. Blue stays the only saturated hue, and only where
-   * money, the primary action, or the shop's stamp appears.
+   * Marketing pages use `paper` and `ink`; invoice sheets use the brighter
+   * `card` white. The app keeps its neutral off-white canvas. Blue carries
+   * actions and totals; yellow is a restrained highlight fill with dark ink.
+   * Customer-authored invoice and public business-site palettes remain independent.
    */
   --color-paper: #fdfcf9;
   --color-ink: #1a1a17;
 
   /*
-   * Shared palette for public marketing pages: blue field, yellow signal, and
-   * pale wash. The signed-in app uses its role-based accent tokens instead.
+   * Shared palette roles: marketing uses field/signal/wash; the app uses blue
+   * actions and pale yellow selected surfaces.
    */
   --color-mkt-field: #1d4ed8;
   --color-mkt-signal: #ffe066;
@@ -50,7 +48,7 @@
   /* Brand accent (mascot blue). Primary actions and meaningful emphasis only. */
   --color-accent: #2563eb;
   --color-accent-foreground: #ffffff;
-  --color-accent-soft: #eff6ff;
+  --color-accent-soft: #fff8d6;
 
   /* Semantic states. Foreground values pass AA against card/background. */
   --color-success: #15803d;
@@ -175,15 +173,6 @@
 }
 
 /**
- * Dot-grid page texture used by the landing page and the app shell. The caller
- * pins it (`fixed`) so content slides over it; the mask fades it at the edges.
- */
-@utility texture-dots {
-  background-image: radial-gradient(circle, rgb(23 23 23 / 0.11) 1px, transparent 1.5px);
-  background-size: 22px 22px;
-}
-
-/**
  * A sheet of nota: paper stock under a soft light, with the dashed tear line a
  * till roll leaves above and below one receipt. Structure is the two dashed
  * rules, not a border around every side, so the sheet reads as cut paper.
@@ -244,16 +233,7 @@
   padding-inline: 0.1em;
 }
 
-/** Background rule for the secondary marketing pages; the homepage keeps its
- * solid brand-paper ground. */
-@utility mkt-pad {
-  background-image:
-    linear-gradient(to right, rgb(16 24 40 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(16 24 40 / 0.045) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-/* Keep the homepage canvas and browser accents tied to Notain's shared palette. */
+/* Keep marketing canvases and browser accents tied to Notain's shared palette. */
 .landing-world {
   background-color: var(--color-background);
   color: var(--color-ink);

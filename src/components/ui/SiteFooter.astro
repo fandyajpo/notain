@@ -6,7 +6,7 @@ interface Props {
 
 const { anchorPrefix = '/' } = Astro.props;
 
-const MUTED_LINK = 'text-muted transition-colors hover:text-foreground focus-ring';
+const MUTED_LINK = 'text-muted transition-colors hover:text-ink focus-ring';
 
 /** Each column as one list so the markup stays readable. */
 const columns: { heading: string; items: { href: string; label: string }[] }[] = [
@@ -41,16 +41,15 @@ const columns: { heading: string; items: { href: string; label: string }[] }[] =
 ];
 
 /**
- * Static twin of the React `landing/site-footer.tsx`, same as SiteHeader.astro
- * is for the header: identical structure and copy, zero hydration. Used by
- * ContentPage on the static content pages; the React version stays on `/` and
- * `/pricing`.
+ * Static twin of the React `landing/site-footer.tsx`: the shared public-site
+ * footer without hydration. Used by content pages and industry pages; the React
+ * version stays on `/` and `/pricing`.
  */
 ---
 
-<footer class="border-t border-border bg-card">
-  <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-12 sm:px-8">
-    <div class="flex flex-col gap-10 sm:flex-row sm:justify-between">
+<footer class="border-t border-rule">
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-9 px-5 py-10 sm:px-8">
+    <div class="flex flex-col gap-9 sm:flex-row sm:justify-between sm:gap-12">
       <div class="max-w-xs">
         <a href="/" class="flex items-center gap-2 font-semibold tracking-tight">
           <img
@@ -62,16 +61,16 @@ const columns: { heading: string; items: { href: string; label: string }[] }[] =
           />
           Notain
         </a>
-        <p class="mt-3 text-sm text-muted">
-          Buat nota, simpan PDF, lalu buka WhatsApp untuk melampirkan dan mengirimnya.
+        <p class="mt-2.5 text-sm leading-relaxed text-muted">
+          Buat nota, simpan PDF, lalu lampirkan sendiri di WhatsApp.
         </p>
       </div>
 
-      <nav class="grid grid-cols-2 gap-x-12 gap-y-6 text-sm sm:grid-cols-3 sm:gap-x-16">
+      <nav class="grid grid-cols-2 gap-x-10 gap-y-7 text-sm sm:grid-cols-3 sm:gap-x-14">
         {columns.map((column) => (
           <div>
-            <p class="text-eyebrow uppercase text-muted">{column.heading}</p>
-            <ul class="mt-3 space-y-2.5">
+            <p class="text-sm font-medium">{column.heading}</p>
+            <ul class="mt-2.5 space-y-2">
               {column.items.map((item) => (
                 <li>
                   <a href={item.href} class={MUTED_LINK}>
@@ -85,9 +84,15 @@ const columns: { heading: string; items: { href: string; label: string }[] }[] =
       </nav>
     </div>
 
-    <div class="flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col gap-1 border-t border-rule pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
       <p>© 2026 Notain. Dibuat untuk UMKM Indonesia.</p>
       <p>Nota dan data usahamu tersimpan di akun Notain.</p>
+    </div>
+
+    <div aria-hidden="true" class="pointer-events-none -mb-6 select-none overflow-hidden">
+      <p class="till-figure text-center text-[clamp(4rem,16vw,12rem)] font-bold leading-[0.8] tracking-[-0.06em] text-ink/[0.07]">
+        notain
+      </p>
     </div>
   </div>
 </footer>
