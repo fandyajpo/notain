@@ -51,7 +51,7 @@ export function FinaleCta({ landing = false }: Props) {
           <div className="flex flex-wrap items-center gap-3">
             <MagneticButton
               href="/register"
-              className="button-interaction group inline-flex h-11 shrink-0 items-center gap-2 rounded-control bg-mkt-signal px-5 text-sm font-semibold text-ink shadow-button transition-colors hover:bg-mkt-signal/90 focus-ring"
+              className="button-interaction group inline-flex h-11 shrink-0 items-center gap-2 rounded-control bg-white px-5 text-sm font-semibold text-mkt-field shadow-button transition-colors hover:bg-white/90 focus-ring"
             >
               {landing ? 'Buat nota gratis' : 'Gas sekarang'}
               <ArrowRight

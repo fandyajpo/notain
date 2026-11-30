@@ -153,7 +153,7 @@ export const DEFAULT_THEME: TemplateTheme = {
   border: '#e5e5e5',
   accent: '#2563eb',
   accentForeground: '#ffffff',
-  accentSoft: '#fff8d6',
+  accentSoft: '#eff6ff',
   radius: 12,
   accentBar: false,
   wallpaper: { kind: 'none' },
