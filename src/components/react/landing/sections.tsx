@@ -1,4 +1,4 @@
-import { motion, useInView } from 'motion/react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Check, FileText, MessageCircle } from 'lucide-react';
 import { formatRupiah } from '../../../core/shared/money';
@@ -493,9 +493,19 @@ export function Bench() {
           aria-labelledby={tab}
           className="receipt-sheet mt-6 min-h-[19rem] rounded-card p-6"
         >
-          {tab === 'hitung' && <CalculatorPanel />}
-          {tab === 'kirim' && <SendPanel />}
-          {tab === 'lunas' && <StatusPanel />}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={tab}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: EASE }}
+            >
+              {tab === 'hitung' && <CalculatorPanel />}
+              {tab === 'kirim' && <SendPanel />}
+              {tab === 'lunas' && <StatusPanel />}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* `#fitur`: the six things that already work, as tags on the same

@@ -218,7 +218,11 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
             </motion.div>
           </div>
 
-          <div id="contoh" className="relative mx-auto w-full max-w-[23rem] scroll-mt-24">
+          <div
+            id="contoh"
+            className="relative isolate mx-auto w-full max-w-[23rem] scroll-mt-24"
+          >
+            <div aria-hidden="true" className="hero-aurora" />
             <div
               aria-hidden="true"
               className="absolute inset-x-2 bottom-5 top-10 rotate-2 rounded-[1.75rem] bg-mkt-signal/80"
