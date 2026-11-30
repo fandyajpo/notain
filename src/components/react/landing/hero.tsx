@@ -1,6 +1,6 @@
 import { motion, MotionConfig } from 'motion/react';
 import { useMemo, useState } from 'react';
-import { ArrowRight, Check, CheckCheck, FileText, MessageCircle } from 'lucide-react';
+import { ArrowRight, CheckCheck, FileText, MessageCircle } from 'lucide-react';
 import { calculateTotals } from '../../../core/invoice/calculator';
 import { createSampleInvoice } from '../../../core/invoice/sample';
 import { formatRupiah } from '../../../core/shared/money';
@@ -15,8 +15,6 @@ const TEMPLATES = BUILTIN_TEMPLATES.map((template) => ({
   id: template.id,
   label: template.name,
 }));
-
-const PROOF = ['Gratis', 'Tanpa install', 'Ada di akunmu'] as const;
 
 /** The objects the nota becomes. */
 const CHIPS = [
@@ -59,7 +57,7 @@ function PreviewStage() {
   const issuer = sample.business.businessName || sample.business.name;
 
   return (
-    <div className="relative mx-auto w-full max-w-[22rem]">
+    <div className="relative mx-auto w-full max-w-[19rem]">
       <div
         role="tablist"
         aria-label="Pilih tampilan nota"
@@ -95,11 +93,11 @@ function PreviewStage() {
           so the ticket is on the page even before the island hydrates. */}
       <div className="animate-receipt-print mt-5">
         <TiltCard max={4}>
-          <div className="receipt-sheet rounded-card p-6 shadow-modal">
-            <div className="flex items-start justify-between gap-3 border-b border-rule pb-3">
+          <div className="receipt-sheet rounded-card p-5 shadow-modal">
+            <div className="flex items-start justify-between gap-3 border-b border-rule pb-2.5">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span
-                  className="flex size-9 shrink-0 items-center justify-center rounded-control text-xs font-semibold"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-control text-[11px] font-semibold"
                   style={{ backgroundColor: template.theme.accentSoft, color: template.theme.accent }}
                 >
                   {initials(issuer)}
@@ -122,7 +120,7 @@ function PreviewStage() {
               </motion.span>
             </div>
 
-            <ul className="mt-3 space-y-1.5 text-sm">
+            <ul className="mt-2.5 space-y-1 text-xs">
               {sample.draft.items.map((item) => (
                 <li key={item.id} className="flex items-baseline justify-between gap-3">
                   <span className="min-w-0 truncate">
@@ -136,24 +134,24 @@ function PreviewStage() {
               ))}
             </ul>
 
-            <div className="mt-3 flex items-baseline justify-between border-t border-rule pt-2">
-              <span className="text-sm font-medium">Total</span>
+            <div className="mt-2.5 flex items-baseline justify-between border-t border-rule pt-2">
+              <span className="text-xs font-medium">Total</span>
               <span
-                className="till-figure text-lg font-semibold"
+                className="till-figure text-base font-semibold"
                 style={{ color: template.theme.accent }}
               >
                 {formatRupiah(totals.total)}
               </span>
             </div>
 
-            <p className="till-figure mt-2 truncate text-xs text-muted">
+            <p className="till-figure mt-1.5 truncate text-[11px] text-muted">
               {sample.draft.customerName} · {sample.draft.customerPhone}
             </p>
           </div>
         </TiltCard>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
+      <div className="mt-3 flex flex-wrap items-center justify-end gap-1.5">
         {CHIPS.map((chip, index) => (
           <motion.span
             key={chip.label}
@@ -165,7 +163,7 @@ function PreviewStage() {
               ease: 'easeInOut',
               delay: index * 0.35,
             }}
-            className="inline-flex items-center gap-1.5 rounded-pill border border-white/30 px-2.5 py-1.5 text-xs text-white"
+            className="inline-flex items-center gap-1.5 rounded-pill border border-white/30 px-2 py-1 text-[11px] text-white"
           >
             <chip.icon size={12} aria-hidden="true" className="text-mkt-signal" />
             {chip.label}
@@ -189,7 +187,7 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative bg-mkt-field mkt-grid text-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 pb-14 pt-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center lg:gap-20 lg:pb-20 lg:pt-20">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 pb-12 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:items-center lg:gap-16 lg:pb-14 lg:pt-14">
           <div>
             <h1 className="text-balance text-[clamp(2.1rem,5.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.04em]">
               <SplitWords text="Bikin nota, hitung auto," className="block" delay={0.05} immediate />
@@ -228,14 +226,7 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
               </a>
             </motion.div>
 
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/80">
-              {PROOF.map((fact) => (
-                <li key={fact} className="flex items-center gap-1.5">
-                  <Check size={13} aria-hidden="true" className="shrink-0 text-mkt-signal" />
-                  {fact}
-                </li>
-              ))}
-            </ul>
+            {/* The three facts are in the closing band: the hero stays short. */}
           </div>
 
           <div id="contoh" className="scroll-mt-24">
