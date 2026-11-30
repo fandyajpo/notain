@@ -40,8 +40,8 @@
   --color-ink: #1a1a17;
 
   /*
-   * The default palette for the secondary marketing pages. The landing page
-   * overrides these tokens locally in `.landing-world`; the app never reads them.
+   * Shared palette for public marketing pages: blue field, yellow signal, and
+   * pale wash. The signed-in app uses its role-based accent tokens instead.
    */
   --color-mkt-field: #1d4ed8;
   --color-mkt-signal: #ffe066;
@@ -244,8 +244,8 @@
   padding-inline: 0.1em;
 }
 
-/** Background rule for the secondary marketing pages; the homepage uses its
- * own solid print-counter ground. */
+/** Background rule for the secondary marketing pages; the homepage keeps its
+ * solid brand-paper ground. */
 @utility mkt-pad {
   background-image:
     linear-gradient(to right, rgb(16 24 40 / 0.045) 1px, transparent 1px),
@@ -253,24 +253,8 @@
   background-size: 32px 32px;
 }
 
-/* The landing page's print-counter palette stays scoped away from pricing and
-   the rest of the public site, which share the same marketing components. */
+/* Keep the homepage canvas and browser accents tied to Notain's shared palette. */
 .landing-world {
-  --color-background: #f4f0f9;
-  --color-card: #fffefa;
-  --color-foreground: #261d2d;
-  --color-muted: #63596b;
-  --color-border: #e2d9e8;
-  --color-border-strong: #c7bacf;
-  --color-rule: #e5dce5;
-  --color-ink: #291f31;
-  --color-paper: #fffefa;
-  --color-mkt-field: #4c286d;
-  --color-mkt-signal: #d9ef73;
-  --color-mkt-wash: #ece5f4;
-  --color-accent: #4c286d;
-  --color-accent-soft: #f0eaf6;
-  --color-accent-foreground: #ffffff;
   background-color: var(--color-background);
   color: var(--color-ink);
   caret-color: var(--color-mkt-field);
