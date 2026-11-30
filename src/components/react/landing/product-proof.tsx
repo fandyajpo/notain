@@ -8,12 +8,12 @@ const PROOF_POINTS = [
 ] as const;
 
 /** Product details, laid out as open columns rather than moving cards. */
-export function ProofMarquee() {
+export function ProductProof() {
   return (
     <section
       id="hasil"
       aria-labelledby="hasil-title"
-      className="scroll-mt-20 border-y border-border bg-mkt-wash py-14 sm:py-20"
+      className="scroll-mt-20 border-t border-border bg-background py-14 sm:py-20"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <h2 id="hasil-title" className={MARKETING_H2}>

@@ -50,7 +50,7 @@ export function PricingPreview() {
           }
         />
 
-        <div className="mt-10 grid divide-y divide-border border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="mt-10 grid divide-y divide-border border-y border-border lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {PLAN_TIER_IDS.map((tier) => {
             const price = PLAN_PRICES[tier];
             const comingSoon = isPlanComingSoon(tier);
@@ -60,21 +60,23 @@ export function PricingPreview() {
             return (
               <article
                 key={tier}
-                className="flex flex-col py-6 sm:px-6 sm:first:pl-0 sm:last:pr-0"
+                className="flex flex-col py-6 lg:px-6 lg:first:pl-0 lg:last:pr-0"
               >
                 <div className="flex items-baseline justify-between gap-3">
                   <span className={`text-sm font-semibold ${primary ? 'text-mkt-field' : ''}`}>
                     {TIER_NAMES[tier]}
                   </span>
-                  <span className="till-figure shrink-0 text-lg font-semibold">
-                    {price.amount}
-                    <span className="ml-1 text-xs font-normal text-muted">{price.period}</span>
-                  </span>
+                  {!comingSoon && (
+                    <span className="till-figure flex shrink-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-lg font-semibold">
+                      <span>{price.amount}</span>
+                      <span className="font-sans text-sm font-normal text-muted">
+                        {price.period}
+                      </span>
+                    </span>
+                  )}
                 </div>
 
-                <p className="mt-2 text-xs text-muted">
-                  {comingSoon ? PLAN_COMING_SOON_LABEL : PLAN_TAGLINES[tier]}
-                </p>
+                <p className="mt-2 text-sm text-muted">{PLAN_TAGLINES[tier]}</p>
 
                 <ul className="mt-5 flex-1 space-y-2">
                   {PLAN_BENEFITS[tier].slice(0, 3).map((benefit) => (
@@ -92,7 +94,7 @@ export function PricingPreview() {
 
                 <div className="mt-6">
                   {comingSoon || !cta ? (
-                    <p className="text-xs text-muted">{PLAN_COMING_SOON_LABEL}</p>
+                    <p className="text-sm text-muted">{PLAN_COMING_SOON_LABEL}</p>
                   ) : (
                     <a
                       href={cta.href}
@@ -111,7 +113,7 @@ export function PricingPreview() {
           })}
         </div>
 
-        <p className="mt-4 text-xs leading-relaxed text-muted">
+        <p className="mt-4 text-sm leading-relaxed text-muted">
           Pembayaran lewat DOKU. Aktif otomatis.
         </p>
       </div>

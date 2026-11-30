@@ -11,7 +11,7 @@ const GROUP = 'text-sm font-medium';
 /** Shared marketing footer, used by the landing and pricing pages. */
 export function SiteFooter({ anchorPrefix = '' }: Props) {
   return (
-    <footer className="border-t border-rule">
+    <footer className="border-t border-border">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-9 px-5 py-10 sm:px-8">
         <div className="flex flex-col gap-9 sm:flex-row sm:justify-between sm:gap-12">
           <div className="max-w-xs">
@@ -114,15 +114,15 @@ export function SiteFooter({ anchorPrefix = '' }: Props) {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-1 border-t border-rule pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1 border-t border-border pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Notain. Dibuat untuk UMKM Indonesia.</p>
           <p>Nota dan data usahamu tersimpan di akun Notain.</p>
         </div>
 
         {/* The page signs off with its own name, printed large and quiet on the
             pad. Decoration only, hidden from AT, and it never scrolls wide. */}
-        <div aria-hidden="true" className="pointer-events-none -mb-6 select-none overflow-hidden">
-          <p className="till-figure text-center text-[clamp(4rem,16vw,12rem)] font-bold leading-[0.8] tracking-[-0.06em] text-ink/[0.07]">
+        <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
+          <p className="till-figure text-center text-[clamp(3rem,12vw,8rem)] font-bold leading-[0.9] tracking-[-0.04em] text-ink/[0.07]">
             notain
           </p>
         </div>

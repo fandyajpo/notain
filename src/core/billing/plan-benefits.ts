@@ -24,7 +24,7 @@ export const PLAN_TAGLINES: Record<PlanTier, string> = {
 export const PLAN_BADGES: Record<PlanTier, string | null> = {
   free: null,
   pro: 'Paling direkomendasikan',
-  business: 'Segera hadir',
+  business: null,
 };
 
 /**

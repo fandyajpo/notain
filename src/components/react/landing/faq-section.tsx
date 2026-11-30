@@ -79,22 +79,18 @@ export function FaqSection() {
   return (
     <section id="faq" className={MARKETING_SECTION}>
       <div className={MARKETING_BOX}>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
-          <div className="max-w-lg">
-            <h2 className={MARKETING_H2}>Masih bingung?</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Belum terjawab?{' '}
-              <a
-                href="/contact"
-                className="font-medium text-mkt-field underline underline-offset-2 focus-ring"
-              >
-                Kirim pertanyaan
-              </a>{' '}
-              lewat halaman kontak.
-            </p>
-          </div>
-
-          <p className="shrink-0 text-xs text-muted">{FAQS.length} pertanyaan</p>
+        <div className="max-w-xl">
+          <h2 className={MARKETING_H2}>Masih bingung?</h2>
+          <p className="mt-3 text-base leading-relaxed text-muted">
+            Belum terjawab?{' '}
+            <a
+              href="/contact"
+              className="font-medium text-mkt-field underline underline-offset-2 focus-ring"
+            >
+              Kirim pertanyaan
+            </a>{' '}
+            lewat halaman kontak.
+          </p>
         </div>
 
         {/* One column, not two: a narrow heading column beside ten rows left the

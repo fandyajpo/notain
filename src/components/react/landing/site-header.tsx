@@ -211,7 +211,7 @@ export function SiteHeader({ anchorPrefix = '' }: Props) {
                       className={[
                         MOBILE_LINK_BASE,
                         active
-                          ? 'bg-accent-soft font-medium text-mkt-field'
+                          ? 'bg-mkt-signal/50 font-medium text-mkt-field'
                           : 'text-ink hover:bg-mkt-wash',
                       ].join(' ')}
                     >

@@ -1,7 +1,7 @@
 import { MotionConfig } from 'motion/react';
 import { Audience } from './audience';
 import { Bench } from './sections';
-import { ProofMarquee } from './proof-marquee';
+import { ProductProof } from './product-proof';
 import { PricingPreview } from './pricing-preview';
 import { FaqSection } from './faq-section';
 import { FinaleCta } from './finale-cta';
@@ -27,7 +27,7 @@ export function LandingRest() {
 
         <Bench />
 
-        <ProofMarquee />
+        <ProductProof />
 
         <PricingPreview />
 

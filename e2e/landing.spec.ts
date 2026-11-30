@@ -20,6 +20,10 @@ test('landing page renders and hydrates without errors', async ({ page }) => {
     timeout: 15_000,
   });
   await expect(page.getByRole('heading', { name: 'Nota rapi. Urusan beres.' })).toBeVisible();
+  await expect(page.locator('#contoh').getByText('Warung Maju Jaya')).toHaveCSS(
+    'color',
+    'rgb(26, 26, 23)',
+  );
   await expect(page.locator('[data-rich-output]').first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Buat nota gratis' }).first()).toBeVisible();
 

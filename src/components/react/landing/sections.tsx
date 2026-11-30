@@ -248,7 +248,7 @@ function SendPanel() {
   return (
     <div ref={ref}>
       <p className="flex items-center gap-2 border-b border-rule pb-2.5 text-sm font-semibold">
-        <span className="flex size-7 items-center justify-center rounded-full bg-accent-soft text-accent">
+        <span className="flex size-7 items-center justify-center rounded-full bg-mkt-signal/50 text-mkt-field">
           <MessageCircle size={14} aria-hidden="true" />
         </span>
         {MESSAGE_TO}

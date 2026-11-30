@@ -83,9 +83,9 @@ function PreviewStage() {
         })}
       </div>
 
-      <div className="animate-receipt-print mt-4">
+      <div className="mt-4">
         <TiltCard max={3}>
-          <div className="rounded-[1.125rem] border border-rule bg-white p-5">
+          <div className="rounded-card border border-rule bg-white p-5 text-ink">
             <div className="flex items-start justify-between gap-3 border-b border-rule pb-3.5">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span
@@ -96,23 +96,23 @@ function PreviewStage() {
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">{issuer}</p>
-                  <p className="till-figure mt-0.5 text-[11px] text-muted">
+                  <p className="till-figure mt-0.5 text-xs text-muted">
                     {sample.draft.invoiceNumber}
                   </p>
                 </div>
               </div>
 
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-pill bg-accent-soft px-2.5 py-1 text-[10px] font-semibold text-accent">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-pill bg-mkt-signal/50 px-2.5 py-1 text-xs font-semibold text-mkt-field">
                 <CheckCheck size={12} aria-hidden="true" />
                 Lunas
               </span>
             </div>
 
             <div className="mt-4">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
                 Rincian
               </p>
-              <ul className="space-y-2 text-xs">
+              <ul className="space-y-2 text-sm">
                 {sample.draft.items.map((item) => (
                   <li key={item.id} className="flex items-baseline justify-between gap-3">
                     <span className="min-w-0 truncate">
@@ -128,9 +128,9 @@ function PreviewStage() {
             </div>
 
             <div className="mt-4 flex items-baseline justify-between border-t border-rule pt-3">
-              <span className="text-xs font-medium text-muted">Total</span>
+              <span className="text-sm font-medium text-muted">Total</span>
               <span
-                className="till-figure text-base font-semibold"
+                className="till-figure text-lg font-semibold"
                 style={{ color: template.theme.accent }}
               >
                 {formatRupiah(totals.grandTotal)}
@@ -138,11 +138,11 @@ function PreviewStage() {
             </div>
 
             <div className="mt-3 border-t border-rule pt-3">
-              <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-muted">
                 Pelanggan
               </p>
-              <p className="mt-1 text-xs font-medium">{sample.draft.customerName}</p>
-              <p className="till-figure mt-0.5 text-[11px] text-muted">
+              <p className="mt-1 text-sm font-medium">{sample.draft.customerName}</p>
+              <p className="till-figure mt-0.5 text-xs text-muted">
                 {sample.draft.customerPhone}
               </p>
             </div>
@@ -175,7 +175,7 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative bg-mkt-field text-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)] lg:items-center lg:gap-12 xl:grid-cols-[minmax(22rem,1.4fr)_minmax(18rem,1fr)_minmax(10rem,0.65fr)] xl:gap-8">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)] lg:items-start lg:gap-12 xl:grid-cols-[minmax(22rem,1.4fr)_minmax(18rem,1fr)_minmax(13rem,0.65fr)] xl:gap-8">
           <div className="min-w-0">
             <h1 className="text-balance text-[clamp(2.8rem,5vw,4.25rem)] font-medium leading-[0.94] tracking-[-0.04em]">
               <SplitWords text="Nota rapi." className="block" delay={0.05} immediate />

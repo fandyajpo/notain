@@ -16,7 +16,7 @@ type Plan = {
   id: PlanTier;
   name: string;
   cta: { href: string; label: string };
-  /** Highlighted card with the accent border and primary button. */
+  /** Highlighted card with the brand border and primary button. */
   primary?: boolean;
   badge?: string;
 };
@@ -65,36 +65,39 @@ function PlanCard({ plan, delay }: { plan: Plan; delay: number }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay, ease: EASE }}
       className={`relative flex flex-col rounded-card border bg-card p-5 sm:p-6 ${
-        primary ? 'border-accent' : 'border-border'
+        primary ? 'border-mkt-field' : 'border-border'
       }`}
     >
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm font-semibold">{plan.name}</span>
-        {plan.badge && (
-          <span className="rounded-pill border border-accent/25 bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
+        {plan.badge && !comingSoon && (
+          <span className="rounded-pill border border-mkt-field/25 bg-mkt-signal/50 px-2.5 py-0.5 text-xs font-medium text-mkt-field">
             {plan.badge}
           </span>
         )}
       </div>
 
-      <p className="mt-5 flex items-baseline gap-2">
-        <span className="text-[2rem] font-semibold leading-none tracking-[-0.03em]">{amount}</span>
-        <span className="text-sm text-muted">{period}</span>
+      {!comingSoon && (
+        <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="text-[2rem] font-semibold leading-none tracking-[-0.03em]">
+            {amount}
+          </span>
+          <span className="whitespace-nowrap text-sm text-muted">{period}</span>
+        </p>
+      )}
+      <p className={`${comingSoon ? 'mt-5' : 'mt-3'} text-sm leading-relaxed text-muted`}>
+        {tagline}
       </p>
-      <p className="mt-3 text-sm leading-relaxed text-muted">{tagline}</p>
 
       <div className="mt-6">
         {comingSoon ? (
-          // Not a link, and not a control-shaped box either: a dashed button
-          // that looks disabled still invites a tap that does nothing. One line
-          // of copy, matching the height of the CTAs beside it.
           <p className="flex h-12 items-center justify-center text-sm text-muted">
             {PLAN_COMING_SOON_LABEL}
           </p>
         ) : primary ? (
           <MagneticButton
             href={plan.cta.href}
-            className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-control bg-accent px-5 text-base font-medium text-accent-foreground shadow-accent transition-colors hover:bg-accent/90 focus-ring"
+            className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-control bg-mkt-field px-5 text-base font-medium text-white shadow-button transition-colors hover:bg-mkt-field/90 focus-ring"
           >
             {plan.cta.label}
             <ArrowRight
@@ -124,7 +127,7 @@ function PlanCard({ plan, delay }: { plan: Plan; delay: number }) {
               size={15}
               strokeWidth={2.5}
               aria-hidden="true"
-              className="mt-0.5 shrink-0 text-accent"
+              className="mt-0.5 shrink-0 text-mkt-field"
             />
             <span>{benefit}</span>
           </li>
@@ -153,7 +156,7 @@ export function PricingPlans() {
             initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
-            className="mt-3 max-w-xl text-sm leading-relaxed text-muted"
+            className="mt-3 max-w-xl text-base leading-relaxed text-muted"
           >
             Fitur dasar gratis selamanya, termasuk template bawaan dan template buatan sendiri. Pro
             menambah nota tanpa batas dan laporan. Business sedang disiapkan dan belum bisa dibeli.
