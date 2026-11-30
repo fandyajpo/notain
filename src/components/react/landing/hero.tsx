@@ -131,7 +131,7 @@ function PreviewStage() {
                 className="till-figure text-base font-semibold"
                 style={{ color: template.theme.accent }}
               >
-                {formatRupiah(totals.total)}
+                {formatRupiah(totals.grandTotal)}
               </span>
             </div>
 
