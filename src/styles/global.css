@@ -34,7 +34,7 @@
   --color-ink: #1a1a17;
 
   /* Shared palette roles for public pages and interface. */
-  --color-mkt-field: #1d4ed8;
+  --color-mkt-field: #2563eb;
   --color-mkt-signal: #bfdbfe;
   --color-mkt-wash: #f2f4f9;
 
@@ -104,15 +104,13 @@
   /*
    * Elevation: one shadow recipe — a tight contact shadow plus a wide ambient
    * one. Flat surfaces stay border+spacing first; these only lift things that
-   * genuinely float. `raised` is for hover elevation, `accent` the brand-tinted
-   * CTA lift on the marketing pages.
+   * genuinely float. `raised` is for hover elevation; primary buttons share the
+   * same restrained lift across the marketing site and app.
    */
   --shadow-card: 0 1px 2px 0 rgb(23 23 23 / 0.03);
   --shadow-raised: 0 2px 4px -1px rgb(23 23 23 / 0.05), 0 12px 28px -12px rgb(23 23 23 / 0.14);
   --shadow-popover: 0 2px 4px -1px rgb(23 23 23 / 0.04), 0 16px 40px -14px rgb(23 23 23 / 0.18);
   --shadow-modal: 0 4px 8px -2px rgb(23 23 23 / 0.06), 0 28px 56px -16px rgb(23 23 23 / 0.22);
-  --shadow-accent: 0 8px 24px -10px rgb(37 99 235 / 0.5);
-
   /*
    * The button's lift: a hairline of contact plus a soft highlight along its top
    * edge, the way a raised control reads under a studio light. One value for
