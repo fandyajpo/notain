@@ -297,7 +297,7 @@ function SummarySection({
           <EmptyState
             icon={FileText}
             title="Belum ada nota"
-            description="Buat nota pertamamu untuk mulai mencatat transaksi."
+            description="Buat nota untuk mulai mencatat transaksi. Nota terbaru yang kamu buat akan muncul di sini."
           />
         ) : (
           <ul className="flex flex-col divide-y divide-rule">

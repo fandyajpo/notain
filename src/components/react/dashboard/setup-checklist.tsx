@@ -72,7 +72,7 @@ export function SetupChecklist({ profile, hasInvoices, hidden }: Props) {
     {
       id: 'profil',
       label: 'Isi data usaha',
-      hint: 'Nama dan kontak ini tampil di setiap nota.',
+      hint: 'Nama dan kontak usaha akan tampil di nota yang kamu buat.',
       done: Boolean(profile?.name?.trim()),
       href: '/settings',
       cta: 'Lengkapi',
@@ -80,7 +80,7 @@ export function SetupChecklist({ profile, hasInvoices, hidden }: Props) {
     {
       id: 'logo',
       label: 'Unggah logo',
-      hint: 'Logo membuat nota lebih mudah dikenali.',
+      hint: 'Tambahkan logo agar nota menampilkan identitas usahamu.',
       done: Boolean(profile?.logoUrl),
       href: '/settings',
       cta: 'Unggah',
@@ -88,7 +88,7 @@ export function SetupChecklist({ profile, hasInvoices, hidden }: Props) {
     {
       id: 'invoice',
       label: 'Buat nota pertama',
-      hint: 'Pilih template, isi pelanggan dan barang, lalu kirim.',
+      hint: 'Pilih pelanggan dan barang, periksa total, lalu simpan notanya.',
       done: hasInvoices,
       href: '/invoice/new',
       cta: 'Buat',
@@ -165,7 +165,7 @@ export function SetupChecklist({ profile, hasInvoices, hidden }: Props) {
         </span>
       </div>
       <p className="mt-1 text-sm text-muted">
-        Ikuti langkah ini supaya nota pertamamu siap dibagikan.
+        Lengkapi langkah ini untuk menyiapkan usaha dan membuat nota pertamamu.
       </p>
 
       <ol className="mt-4 flex flex-col gap-2">

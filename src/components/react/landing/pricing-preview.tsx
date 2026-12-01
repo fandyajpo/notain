@@ -16,8 +16,8 @@ const TIER_NAMES = { free: 'Free', pro: 'Pro', business: 'Business' } as const;
 
 /** Where each plan's button leads. Business has none: it cannot be bought yet. */
 const TIER_CTA: Record<PlanTier, { href: string; label: string } | null> = {
-  free: { href: '/register', label: 'Gas daftar' },
-  pro: { href: '/checkout?plan=pro', label: 'Ambil Pro' },
+  free: { href: '/register', label: 'Buat akun gratis' },
+  pro: { href: '/checkout?plan=pro', label: 'Pilih Pro' },
   business: null,
 };
 
@@ -114,7 +114,7 @@ export function PricingPreview() {
         </div>
 
         <p className="mt-4 text-sm leading-relaxed text-muted">
-          Pembayaran lewat DOKU. Aktif otomatis.
+          Langganan Pro dibayar melalui DOKU dan aktif setelah pembayaran terkonfirmasi.
         </p>
       </div>
     </section>

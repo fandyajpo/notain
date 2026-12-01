@@ -453,8 +453,8 @@ function FinanceUpsell() {
           <div className="max-w-md">
             <p className="font-medium">Laporan usaha tersedia di paket Pro</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">
-              Ringkasan penjualan dan pendapatan periode ini, grafik enam bulan, serta daftar nota
-              yang perlu ditagih — semuanya dalam satu layar.
+              Pantau pendapatan dari nota berstatus Lunas, nilai nota yang belum lunas, dan nota yang
+              perlu ditagih. Grafik merangkum pendapatan enam bulan terakhir.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">

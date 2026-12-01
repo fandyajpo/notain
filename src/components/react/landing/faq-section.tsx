@@ -18,17 +18,17 @@ const FAQS = [
   {
     question: 'Apa itu Notain?',
     answer:
-      'Notain membantu kamu membuat nota, menghitung total, dan menyimpan data pelanggan. Simpan PDF, lampirkan sendiri di WhatsApp, lalu kirim. Bisa dipakai dari HP atau laptop.',
+      'Notain membantu kamu menyusun nota dan menyimpan data pelanggan serta katalog barang & jasa. Diskon dan pajak dihitung otomatis. Simpan nota sebagai PDF, lalu lampirkan sendiri di WhatsApp. Notain bisa dipakai dari HP atau laptop.',
   },
   {
     question: 'Siapa yang bisa memakai Notain?',
     answer:
-      'Pemilik warung, toko online, katering, salon, pekerja lepas, dan usaha jasa bisa memakai Notain untuk membuat nota.',
+      'Notain bisa dipakai oleh warung, toko online, katering, salon, pekerja lepas, developer, dan berbagai usaha jasa untuk membuat nota dan mencatat transaksi.',
   },
   {
     question: 'Bagaimana cara membuat nota?',
     answer:
-      'Buat akun, lalu pilih Buat nota. Pilih pelanggan dan barang yang sudah tersimpan, atur diskon atau pajak, lalu bagikan notanya.',
+      'Buat akun, lalu pilih Buat nota. Pilih pelanggan dan barang yang sudah tersimpan, periksa jumlah, diskon, pajak, dan totalnya, lalu simpan nota sebagai PDF. Jika memakai WhatsApp, lampirkan PDF dan kirim sendiri.',
   },
   {
     question: 'Tampilan nota bisa diubah?',

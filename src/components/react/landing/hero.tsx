@@ -183,7 +183,7 @@ export function Hero({ ctaHref, ctaLabel }: Props) {
             </h1>
 
             <p className="mt-5 max-w-md text-base leading-relaxed text-mkt-signal">
-              Hitung otomatis. Simpan PDF. Lampirkan lewat WhatsApp.
+              Susun nota dengan total yang dihitung otomatis. Simpan sebagai PDF, lalu lampirkan sendiri saat mengirim lewat WhatsApp.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">

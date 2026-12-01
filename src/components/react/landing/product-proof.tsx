@@ -1,10 +1,10 @@
 import { MARKETING_H2 } from '../../../lib/ui/classes';
 
 const PROOF_POINTS = [
-  { title: 'Total otomatis', detail: 'Diskon & pajak ikut dihitung.' },
-  { title: 'PDF A4', detail: 'Simpan dari pratinjau.' },
-  { title: 'WhatsApp', detail: 'Lampirkan sendiri, lalu kirim.' },
-  { title: 'Status nota', detail: 'Terkirim, lunas, atau batal.' },
+  { title: 'Total otomatis', detail: 'Diskon dan pajak dihitung saat kamu menyusun nota.' },
+  { title: 'PDF A4', detail: 'Simpan nota sebagai PDF ukuran A4 dari pratinjau.' },
+  { title: 'WhatsApp', detail: 'Lampirkan PDF sendiri, lalu kirim pesan yang sudah disiapkan.' },
+  { title: 'Status nota', detail: 'Catat status Terkirim, Lunas, atau Batal sesuai transaksi.' },
 ] as const;
 
 /** Product details, laid out as open columns rather than moving cards. */

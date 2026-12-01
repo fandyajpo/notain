@@ -17,9 +17,9 @@ import { EASE } from './reveal';
 
 /** A real sequence, so the numbers say the order rather than decorate it. */
 const STEPS = [
-  { title: 'Simpan sekali', body: 'Pelanggan & barang.' },
-  { title: 'Susun nota', body: 'Diskon & pajak auto.' },
-  { title: 'Kirim & lunas', body: 'PDF, WA, status.' },
+  { title: 'Simpan data', body: 'Simpan pelanggan dan katalog barang & jasa agar mudah dipilih kembali.' },
+  { title: 'Susun nota', body: 'Pilih barang atau jasa, atur diskon dan pajak, lalu periksa total.' },
+  { title: 'Bagikan & catat', body: 'Lampirkan PDF dan kirim sendiri lewat WhatsApp, lalu catat statusnya.' },
 ] as const;
 
 type Totals = { subtotal: number; discount: number; tax: number; total: number };
@@ -282,7 +282,7 @@ function SendPanel() {
 
       <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
         <Check size={13} aria-hidden="true" className="text-mkt-field" />
-        Tanpa API WhatsApp: WA dibuka, kamu tinggal kirim.
+        Pesan WhatsApp sudah disiapkan. Lampirkan PDF dan kirim sendiri.
       </p>
     </div>
   );
@@ -421,10 +421,10 @@ export function Bench() {
       <div className={MARKETING_BOX}>
         <SectionHead
           title="Tiga langkah, coba sendiri."
-          description="Angkanya beneran berubah."
+          description="Ubah jumlah barang untuk menghitung ulang subtotal, diskon, pajak, dan total."
         />
         <p className="mt-3 text-xs font-medium text-muted">
-          Data simulasi. Ubah jumlah untuk melihat total.
+          Data contoh. Ubah jumlah barang untuk melihat perhitungan total.
         </p>
 
         <ol className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -492,15 +492,15 @@ export function Bench() {
         {/* `#fitur`: the six things that already work, as tags on the same
             section — the product is one block, not three. */}
         <div id="fitur" className="mt-8 border-t border-border pt-6">
-          <p className="text-sm font-medium">Yang udah jalan</p>
+          <p className="text-sm font-medium">Yang bisa kamu lakukan</p>
           <ul className="mt-4 flex flex-wrap gap-2.5">
             {[
-              'Diskon & pajak auto',
-              'PDF A4',
-              'Pesan WA auto isi',
-              'Data pelanggan kelar',
-              'Import Excel / CSV',
-              'Logo usaha sendiri',
+              'Hitung diskon dan pajak otomatis',
+              'Simpan nota sebagai PDF A4',
+              'Siapkan pesan WhatsApp',
+              'Simpan data pelanggan',
+              'Impor data dari Excel atau CSV',
+              'Tambahkan logo usaha',
             ].map((feature) => (
               <li
                 key={feature}

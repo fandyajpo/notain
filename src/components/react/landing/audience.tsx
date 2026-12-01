@@ -21,7 +21,7 @@ export function Audience() {
           id="untuk-siapa-title"
           className="col-span-2 text-sm font-medium text-muted sm:col-span-4 xl:col-span-1"
         >
-          Cocok untuk
+          Untuk berbagai jenis usaha
         </h2>
 
         <ul className="col-span-2 grid grid-cols-2 gap-x-4 gap-y-3 sm:col-span-4 sm:grid-cols-4 xl:col-span-1 xl:grid-cols-7 xl:gap-x-3">
